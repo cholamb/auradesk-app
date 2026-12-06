@@ -1,0 +1,8 @@
+./configure --target-os=android --enable-cross-compile --arch=aarch64 --cpu=armv8-a
+ --cc=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe --cxx=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/clang++.exe --ld=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/clang.exe
+ --nm=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-nm.exe --ar=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-ar.exe --ranlib=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-ranlib.exe --strip=/c/Android/sdk/ndk/26.3.11579264/toolchains/llvm/prebuilt/windows-x86_64/bin/llvm-strip.exe
+ --extra-cflags=--target=aarch64-linux-android30 --extra-ldflags=--target=aarch64-linux-android30
+ --enable-static --disable-shared --disable-doc --disable-programs --disable-everything
+ --disable-avdevice --disable-avformat --disable-swscale --disable-postproc --disable-avfilter
+ --disable-symver --enable-swresample --disable-v4l2-m2m --disable-vulkan --disable-debug
+ --libdir=/c/xreal_aura/ffbuild/android-libs/arm64-v8a --prefix=/c/xreal_aura/ffbuild/android-libs/prefix --enable-decoder=aac --enable-decoder=ac3 --enable-decoder=eac3 --enable-decoder=dca --enable-decoder=truehd --enable-decoder=mlp --enable-decoder=flac --enable-decoder=alac --enable-decoder=vorbis --enable-decoder=opus --enable-decoder=mp3 --enable-decoder=mp3float

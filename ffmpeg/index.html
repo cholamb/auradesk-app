@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraDesk — open-source notices &amp; FFmpeg source</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+<h1>Open-source notices</h1>
+
+<h2>FFmpeg in the glasses app (LGPL v2.1+)</h2>
+<div class="card">
+<p>The AuraDesk glasses app (from version 0.8.0) contains FFmpeg 6.0 audio decoders, built <b>without</b> <code>--enable-gpl</code>, <code>--enable-nonfree</code> or <code>--enable-version3</code>, and statically linked into the separate shared library <code>libffmpegJNI.so</code>.
+FFmpeg is licensed under the <a href="https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html">GNU LGPL v2.1 or later</a>. FFmpeg is a trademark of Fabrice Bellard.</p>
+<ul>
+<li>Source: FFmpeg git <code>release/6.0</code>, commit <code>573f2b81ebd97da81def2ba762e81b0328547004</code> — unmodified. Archive: <a href="https://github.com/cholamb/auradesk-app/releases/download/ffmpeg-src-6.0/ffmpeg-6.0-573f2b81.tar.xz">ffmpeg-6.0-573f2b81.tar.xz</a></li>
+<li>Configure line and build script: <a href="CONFIGURE.txt">CONFIGURE.txt</a>, <a href="build_arm64.sh">build_arm64.sh</a> (Android NDK r26d, API 30, arm64-v8a)</li>
+<li>JNI wrapper: androidx/media <code>libraries/decoder_ffmpeg</code> at tag 1.11.1 (Apache License 2.0) — <a href="https://github.com/androidx/media/tree/1.11.1/libraries/decoder_ffmpeg">source</a></li>
+<li>To use your own FFmpeg build, rebuild <code>libffmpegJNI.so</code> from the wrapper above and replace it in the APK.</li>
+</ul>
+</div>
+
+<h2>Other components</h2>
+<div class="card">
+<ul>
+<li>AndroidX, Jetpack XR, Media3 — Apache 2.0</li>
+<li>smbj — Apache 2.0 · rapid7 smbj-rpc — BSD 3-Clause · Bouncy Castle — MIT-style</li>
+<li>Kotlin, kotlinx.coroutines — Apache 2.0</li>
+<li>Windows program: NAudio (MIT), Nefarius.ViGEm.Client (MIT), .NET runtime &amp; Windows Forms (MIT). FFmpeg, adb, Virtual Display Driver (MIT) and ViGEmBus (BSD-3) are downloaded from their official sources when you first need them and are not bundled.</li>
+<li>Subtitles: OpenSubtitles — subtitles are copyright of their authors.</li>
+</ul>
+</div>
+<p class="dim"><a href="../">← AuraDesk</a></p>
+</main>
+</body>
+</html>
