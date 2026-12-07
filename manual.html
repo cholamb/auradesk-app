@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AuraDesk — User manual</title>
+<meta name="description" content="How to install, connect and use AuraDesk 0.8.2 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  h3 { font-size: 1.02rem; margin: 1.4em 0 .4em; }
+  li { margin: 3px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: .95rem; }
+  th, td { border: 1px solid #253656; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  kbd { background:#0a1320; border:1px solid #253656; border-radius:6px; padding:1px 6px; font-family: ui-monospace, Consolas, monospace; font-size:.9em; }
+  .toc ol { columns: 2; margin: 0; padding-left: 22px; }
+  .warn { border-left: 4px solid #ffb15c; }
+  .note { border-left: 4px solid var(--acc); }
+  @media (max-width: 600px) { .toc ol { columns: 1; } }
+</style>
+</head>
+<body>
+<main>
+<p class="dim"><a href="index.html">← AuraDesk home</a></p>
+<h1>AuraDesk — User manual</h1>
+<p class="dim">Last updated: December 7, 2026 · for version 0.8.2</p>
+
+<div class="card">
+  <p>AuraDesk shows up to three screens of your Windows PC or Mac on XREAL Aura glasses, over a USB cable or your home Wi-Fi, and plays videos from your PC, NAS or the puck in 2D, 3D and VR180/360.
+  It has two parts: the <b>glasses app</b> (on the puck) and the <b>PC program</b> (Windows or Mac). Install the glasses app and one PC program.</p>
+  <p class="dim" style="margin-bottom:0">Language: the glasses app and the Mac program follow the system language (Korean if the system is Korean, English otherwise). On Windows the program follows the Windows language by default; you can change it in <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Language</b> (<b>Auto (Windows language)</b>, 한국어 or English) and then restart AuraDesk. Labels in this manual are the English ones.</p>
+</div>
+
+<div class="card toc">
+<b>Contents</b>
+<ol>
+  <li><a href="#need">What you need</a></li>
+  <li><a href="#install">Install</a></li>
+  <li><a href="#usb">Connect by USB</a></li>
+  <li><a href="#wifi">Connect by Wi-Fi (PIN pairing)</a></li>
+  <li><a href="#desktop">Desktop tab basics</a></li>
+  <li><a href="#screens">More screens and screen order</a></li>
+  <li><a href="#input">Keyboard &amp; mouse from the glasses</a></li>
+  <li><a href="#pad">Gamepad (experimental, Windows)</a></li>
+  <li><a href="#video">Video player</a></li>
+  <li><a href="#quality">Wireless quality</a></li>
+  <li><a href="#keys">Keyboard shortcuts</a></li>
+  <li><a href="#trouble">Troubleshooting / FAQ</a></li>
+  <li><a href="#uninstall">Uninstall</a></li>
+  <li><a href="#notes">Good to know</a></li>
+</ol>
+</div>
+
+<!-- ============================================================ -->
+<h2 id="need">1. What you need</h2>
+<ul>
+  <li><b>XREAL Aura</b> (glasses + puck), or another Android XR device.</li>
+  <li>A <b>Windows 10/11 x64</b> PC (a GPU video encoder from NVIDIA, AMD or Intel is recommended) or a <b>Mac with macOS 14 Sonoma or later</b>.</li>
+  <li>For USB: a <b>USB-C cable that carries data</b>. Some charging cables do not. A cable that shows your phone's files when you plug the phone into a PC is fine.</li>
+  <li>For Wi-Fi: the PC and the glasses on the <b>same Wi-Fi network</b>. 5 GHz is recommended.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="install">2. Install</h2>
+<p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
+<ul>
+  <li><code>AuraDesk-Glasses-0.8.2.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Windows-0.8.2.zip</code> — the Windows program</li>
+  <li><code>AuraDesk-macOS-0.8.2.zip</code> — the Mac program</li>
+</ul>
+
+<h3>2.1 Glasses app (APK)</h3>
+<p>The glasses app will come to Google Play (a closed test opens first). Until then, install the APK with <code>adb</code>. The APK is signed with the same key as the Play version, so Google Play can update it later without reinstalling.</p>
+<ol>
+  <li><b>Turn on USB debugging on the puck.</b> In the puck's Settings, open the device information page and tap <i>Build number</i> seven times to unlock <i>Developer options</i>. Then turn on <i>USB debugging</i> in Developer options. (You also need USB debugging to use AuraDesk over USB.)</li>
+  <li><b>Get adb on your computer.</b>
+    <ul>
+      <li>Windows: start the AuraDesk program (see 2.2) and let it download adb, or install Google's Android SDK platform-tools. AuraDesk saves its copy as <code>%LOCALAPPDATA%\AuraDesk\tools\platform-tools\adb.exe</code>.</li>
+      <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
+    </ul></li>
+  <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.8.2.apk</code></li>
+</ol>
+<div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.2 cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
+
+<h3>2.2 Windows program</h3>
+<ol>
+  <li>Unzip <code>AuraDesk-Windows-0.8.2.zip</code> anywhere. Keep the <code>tools</code> folder next to <code>AuraDesk.Streamer.exe</code>.</li>
+  <li>Run <code>AuraDesk.Streamer.exe</code>. The program is not code-signed, so SmartScreen may warn: click <i>More info → Run anyway</i>.</li>
+  <li>If Windows Firewall asks, allow <b>Private networks</b> only. Wi-Fi connections need this.</li>
+  <li><b>First run — download tools.</b> ffmpeg and adb are no longer bundled. An orange banner on the <b>Home</b> tab says <b>Free tools need to be downloaded (…)</b>. Click <b>Download</b> and confirm with <b>Yes</b>. AuraDesk downloads pinned versions from the official publishers (ffmpeg from Gyan.dev's GitHub release, adb from Google), checks size and SHA-256, and stores them in <code>%LOCALAPPDATA%\AuraDesk\tools</code>. No administrator rights are needed and no restart.
+    <ul>
+      <li>ffmpeg is required to send your screens.</li>
+      <li>adb is only needed for USB. If you only use Wi-Fi, click <b>Wi-Fi only · don't ask again</b> on the small adb line. You can still get it later under <b>Advanced settings</b> › <b>Status</b> › <b>Download adb (for USB)</b>.</li>
+      <li>If you already installed ffmpeg another way (for example with winget), AuraDesk picks it up.</li>
+    </ul></li>
+  <li>A window titled <b>AuraDesk — Turn virtual monitors off completely</b> may appear. Click <b>Yes</b> (one administrator prompt). Without it, a gray virtual monitor stays in Windows display settings after you quit. If you clicked No, it is set up the next time you click <b>Apply</b> for virtual monitors.</li>
+</ol>
+<p>The program lives in the system tray. Closing the window keeps it running; to quit, use <b>Exit</b> in the tray menu. To start it with Windows, tick <b>Run when Windows starts (in the tray)</b> under <b>Advanced settings</b> › <b>Streaming and security</b>.</p>
+
+<h3>2.3 Mac program</h3>
+<ol>
+  <li>Unzip <code>AuraDesk-macOS-0.8.2.zip</code> and move <code>AuraDesk.app</code> to <i>Applications</i>. It is a Universal app (Apple silicon and Intel).</li>
+  <li>The app is not notarized, so a normal double-click is blocked the first time:
+    <ul>
+      <li><b>macOS 15 or later:</b> double-click once so it gets blocked, then open <i>System Settings → Privacy &amp; Security</i> and click <i>Open Anyway</i> near the bottom. The button only shows for about an hour after the block. Right-click → Open does not work on macOS 15.</li>
+      <li><b>macOS 14:</b> right-click <i>AuraDesk.app → Open</i>.</li>
+      <li>From Terminal: <code>xattr -dr com.apple.quarantine /Applications/AuraDesk.app</code></li>
+    </ul></li>
+  <li>Allow <b>Screen Recording</b> (<i>System Settings → Privacy &amp; Security → Screen Recording</i>), then restart the app. In AuraDesk, <b>Advanced settings</b> › <b>Screen Recording permission</b> has <b>Request permission</b> and <b>Open System Settings</b> buttons. PC audio on the glasses also needs this permission.</li>
+  <li>Allow <b>Local Network</b> access when macOS asks (needed for Wi-Fi).</li>
+</ol>
+<p class="dim">The macOS permission prompts may show their explanation text in Korean. That is expected in 0.8.2.</p>
+
+<!-- ============================================================ -->
+<h2 id="usb">3. Connect by USB</h2>
+<ol>
+  <li>Start the PC program.</li>
+  <li>Connect the puck's <b>charging port</b> to the PC with a data USB-C cable. On a desktop PC, use a port on the back of the computer.</li>
+  <li>On the glasses, allow USB debugging. Tick the "always allow from this computer" box so it does not ask again.</li>
+  <li>The PC program opens AuraDesk on the glasses automatically and your screens appear in front of you. (This is the option <b>Launch the Aura app automatically when USB connects</b> on Windows, <b>Launch the Aura app automatically on connect</b> on Mac.)</li>
+</ol>
+<div class="card note">On Windows, the banner at the top of <b>Home</b> turns green and shows <b>USB connected:</b> and the device model. In the glasses app, the status line at the top of the Desktop tab turns green when connected.</div>
+
+<!-- ============================================================ -->
+<h2 id="wifi">4. Connect by Wi-Fi (PIN pairing)</h2>
+<p>Pair once to use AuraDesk without a cable. After that the glasses reconnect by themselves.</p>
+<ol>
+  <li>Make sure the PC and the glasses are on the same Wi-Fi.</li>
+  <li>On the PC: Windows <b>Home</b> › <b>Connect over Wi-Fi</b> › <b>Pair over Wi-Fi</b>. On Mac the button is <b>Wi-Fi pairing</b>. This turns on <b>Allow Wi-Fi</b> and shows a large 6-digit PIN for 5 minutes.</li>
+  <li>On the glasses: <b>🖥 Desktop</b> tab › <b>Find PC (Wi-Fi)</b> › tap your PC in the list.</li>
+  <li>Enter the 6-digit PIN. Done.</li>
+</ol>
+<ul>
+  <li>A PIN can be used once. After 5 wrong tries it is discarded; click the pairing button again.</li>
+  <li>If <b>Allow Wi-Fi</b> is on, a USB connection also sets up Wi-Fi. When you unplug the cable, the glasses continue over Wi-Fi, and when you plug it back in they switch to USB.</li>
+  <li>More options on the glasses: <b>⚙ Settings</b> › <b>📶 Connection</b> has <b>Find PC</b>, <b>Reconnect</b>, and <b>Enter PC IP manually</b> with <b>Save &amp; connect</b>.</li>
+  <li>To make every paired device pair again: <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Token</b> › <b>Regenerate (paired devices must pair again)</b>.</li>
+</ul>
+<div class="card warn"><b>Do not pair on public Wi-Fi</b> (cafés, hotels). Another device on the same network could see the PIN. Pair once at home. Many public networks also block devices from talking to each other, so the connection may not work at all there — use USB instead.</div>
+
+<!-- ============================================================ -->
+<h2 id="desktop">5. Desktop tab basics</h2>
+<p>The glasses app has a small <b>control window</b>. The top row has <b>🖥 Desktop</b>, <b>🎬 Video</b>, <b>⌖ Face front</b> and <b>⚙ Settings</b>. Toggle buttons are highlighted when they are on.</p>
+
+<h3>Control window on the Desktop tab</h3>
+<ul>
+  <li><b>Layout:</b> <b>Wrap around</b>, <b>Large center</b>, <b>Two rows</b>, <b>One large screen</b>.</li>
+  <li><b>Curve</b>: bends all screens so the edges are as close as the center (good for 32:9 ultrawide). <b>Bend</b> sets how much; at 100% the screens wrap around you. With two or more screens, <b>Curve per monitor</b> lets you keep individual screens (<b>#1</b>, <b>#2</b>…) flat.</li>
+  <li><b>Remove gaps</b>: joins screens edge to edge. Joined screens move together when you drag one.</li>
+  <li><b>🔒 Lock layout</b>: locks moving by hand, resizing, layout, distance, height and bend. Only <b>Size</b> still works.</li>
+  <li><b>🔊 PC audio</b>: plays the PC's sound on the glasses (see below).</li>
+  <li><b>Distance</b>, <b>Height</b>, <b>Bend</b>, <b>Size</b>: press − / +; hold to repeat. <b>Size</b> scales all screens together and keeps their arrangement.</li>
+  <li><b>Virtual monitor</b> <b>#2</b> <b>landscape</b> / <b>portrait</b>: turns a virtual monitor on its side (virtual monitors only — real monitors can only be rotated on the PC).</li>
+</ul>
+
+<h3>Hands and gaze</h3>
+<table>
+  <tr><th>To do this</th><th>Do this</th></tr>
+  <tr><td>Move a screen</td><td>Pinch the screen and drag it. Moved screens and videos remember their place.</td></tr>
+  <tr><td>Resize a screen</td><td>Pinch a corner and pull, or use <b>Size</b> − / +.</td></tr>
+  <tr><td>Make a virtual monitor portrait or landscape</td><td>Pinch a corner and drag it tall (portrait) or wide (landscape).</td></tr>
+  <tr><td>Line up portrait screens</td><td>With <b>Remove gaps</b> on, grab a portrait screen and push it up or down. On release it snaps to the top, middle or bottom edge of its neighbor.</td></tr>
+  <tr><td>Hide or show the control window</td><td>Tap a PC screen briefly. If the control window is hidden behind screens, the tap brings it out below them.</td></tr>
+  <tr><td>Lost your screens</td><td>Press <b>⌖ Face front</b>. Screens and the control window come to where you are looking. Pressing it again keeps the same place.</td></tr>
+  <tr><td>Control window also lost</td><td>Close the app and open it again; the control window appears in front of you.</td></tr>
+</table>
+
+<h3>⚙ Settings › 🖥 Screen</h3>
+<ul>
+  <li><b>Control window size</b> − / + (you can also pull its corner).</li>
+  <li><b>Screen size when changing distance</b>: <b>Keep apparent size</b> or <b>Fixed size</b>.</li>
+  <li><b>Move all screens (space origin)</b>: <b>Forward/back</b> and <b>Up/down</b>. Use this if the screens are too far or out of reach.</li>
+  <li><b>Diagnostics</b>: shows connection, fps and bitrate details.</li>
+  <li><b>Reset layout</b>: press, then press again (<b>Press again to reset</b>).</li>
+  <li><b>View mode</b>: <b>🥽 Full space</b> or <b>🪟 Window mode</b> (below).</li>
+</ul>
+<p>The other settings tabs are <b>⌨ Input</b> (keyboard, mouse, puck mouse, gamepad), <b>📶 Connection</b> (find PC, reconnect, wireless quality) and <b>ℹ About</b>.</p>
+
+<h3>PC audio on the glasses</h3>
+<ul>
+  <li>Turn on <b>🔊 PC audio</b>. The PC speakers mute automatically and the sound plays on the glasses. When you turn it off or the connection drops, sound returns to the PC speakers.</li>
+  <li>To keep the PC speakers on, untick <b>Mute PC speakers while sending sound to the glasses (restored afterwards)</b> (Windows: <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Sound</b>) or <b>Mute Mac speakers while sending audio to the glasses (restored afterwards)</b> (Mac: <b>Advanced settings</b> › <b>Quality · Token</b>).</li>
+  <li>If audio crackles often, the glasses add a little buffer by themselves, so sound may lag slightly more for a while.</li>
+</ul>
+
+<h3>Window mode</h3>
+<ul>
+  <li><b>⚙ Settings</b> › <b>🖥 Screen</b> › <b>View mode</b> › <b>🪟 Window mode</b> runs AuraDesk as a normal app window next to a browser or other apps. Switching drops the connection for about a second and reconnects.</li>
+  <li>Screens appear side by side in the window; text may be less sharp than in full space.</li>
+  <li>Click a PC screen to show the controls; hide them with <b>▣ Screens only</b>. Use the bar above the window to move, follow, minimize or close. The <b>⋮</b> menu above the window has the spatial view option.</li>
+  <li>Videos, curve and distance controls work in full space only.</li>
+  <li>When you use another app, keyboard/mouse input to the PC pauses and resumes when you click the AuraDesk window again.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="screens">6. More screens and screen order</h2>
+<p>Your real monitors are sent as they are. To get extra screens that exist only in the glasses, add <b>virtual monitors</b>.</p>
+
+<h3>Windows: virtual monitors</h3>
+<ol>
+  <li>On <b>Home</b> › <b>Virtual monitors</b>, click <b>Install driver</b>. AuraDesk downloads the open-source <i>Virtual Display Driver</i> from its official GitHub release, checks size, SHA-256 and digital signature, and installs it after one administrator prompt (click Yes). One virtual monitor is created right away.</li>
+  <li>Choose the <b>Count</b> (<b>Off (0)</b>, 1, 2 or 3) and the <b>Resolution</b> (1920 × 1200 default; 1920 × 1080, 2560 × 1440, 3440 × 1440 and 5120 × 1440 are also offered), then click <b>Apply</b>.</li>
+  <li>The glasses show that many screens. Windows display settings must be set to <i>Extend</i>.</li>
+</ol>
+<ul>
+  <li><b>Turn off virtual monitors on exit</b> and <b>Turn virtual monitors back on at start</b> (both on by default) remove the virtual monitors when you quit AuraDesk and bring them back when it starts.</li>
+  <li>If the one-click install does not work, use the <b>Manual install guide</b> link.</li>
+  <li>Laptops with integrated and discrete GPUs: if a screen is black or the wrong one is captured, open <b>Advanced settings</b> › <b>Status</b>, right-click the display and choose <b>Set DXGI output manually…</b>.</li>
+</ul>
+
+<h3>Windows: getting the real monitor back</h3>
+<p>If you set Windows to show the desktop only on the virtual monitor (for example "Show only on 2"), you would have no screen without the glasses. So when only virtual monitors are on and the glasses are gone, AuraDesk turns the real monitor back on as the main display (a tray notice tells you). When the glasses reconnect, it restores the virtual-only layout.</p>
+<ul>
+  <li>This happens 10 seconds after the glasses disconnect or after AuraDesk starts without glasses, and when AuraDesk quits.</li>
+  <li>Turn it off with <b>Turn real monitors back on when the glasses disconnect (if only virtual monitors were showing · after 10 s)</b> on <b>Home</b> › <b>Virtual monitors</b> (on by default).</li>
+  <li>A Wi-Fi drop longer than 10 seconds also triggers it; reconnecting restores the layout. Window positions may change because the display layout changes.</li>
+  <li>After AuraDesk restarts, virtual monitors come back as <i>Extend</i>; choose "Show only on …" in Windows again if you want that.</li>
+  <li>It does nothing if there is no real monitor that can be turned on (for example a closed laptop lid).</li>
+  <li>If it does not come back: wait 10 seconds, then press <kbd>Win</kbd>+<kbd>P</kbd> on the PC keyboard and choose <i>PC screen only</i> or <i>Extend</i>.</li>
+</ul>
+
+<h3>Mac: virtual monitors</h3>
+<ul>
+  <li>Nothing to install. In <b>Quick settings</b>, pick the <b>Number of virtual monitors</b> (up to 3) and click <b>Apply</b>.</li>
+  <li>They disappear when the app quits and come back with the same count when it starts.</li>
+  <li><b>Advanced settings</b> › <b>Virtual monitor details</b>: <b>New virtual monitor resolution</b>, <b>Add one</b>, <b>To portrait</b> / <b>To landscape</b>, <b>Remove</b>.</li>
+  <li>Mac virtual monitors use an unofficial macOS API (CGVirtualDisplay).</li>
+</ul>
+
+<h3>Portrait screens</h3>
+<ul>
+  <li>Windows: <b>Home</b> › <b>Display orientation (click to switch landscape↔portrait)</b>. This works for real monitors too.</li>
+  <li>Mac: <b>To portrait</b> / <b>To landscape</b> in <b>Virtual monitor details</b>.</li>
+  <li>Glasses: <b>Virtual monitor</b> <b>#N</b> <b>landscape</b> / <b>portrait</b> on the Desktop tab, or drag a virtual monitor's corner tall or wide.</li>
+</ul>
+
+<h3>Screen order in the glasses (new in 0.8.2)</h3>
+<p>By default the glasses place screens left to right in the order of your PC's display arrangement. To change only the order in the glasses:</p>
+<ul>
+  <li>Windows: <b>Home</b> › <b>Screen order in the glasses (left → right)</b>. Move a screen with <b>◀</b> / <b>▶</b>. Click <b>Back to auto (PC arrangement)</b> to return to the PC order (shown as <b>✓ Auto (PC arrangement)</b> when active).</li>
+  <li>Mac: the same <b>Screen order in the glasses (left → right)</b> setting in the <b>Screens</b> section of the main window, with <b>Back to auto (Mac arrangement)</b>.</li>
+  <li>Your Windows or macOS display arrangement is not changed; the mouse still moves between screens as arranged in the system display settings.</li>
+  <li>This needs glasses app 0.8.2. Older glasses apps keep the PC order.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="input">7. Keyboard &amp; mouse from the glasses to the PC</h2>
+<p>Connect a Bluetooth keyboard and mouse to the puck, and AuraDesk sends their input to the PC. This is off by default on both sides.</p>
+
+<h3>Turn it on</h3>
+<ol>
+  <li><b>On the PC.</b>
+    <ul>
+      <li>Windows: <b>Advanced settings</b> › <b>Keyboard and mouse</b> › tick <b>Control this PC with a keyboard and mouse connected to the glasses (off by default)</b> and confirm.</li>
+      <li>Mac: <b>Advanced settings</b> › <b>Keyboard &amp; mouse input from glasses (v0.6)</b> › turn on <b>Control this Mac with the keyboard and mouse connected to the glasses (off by default)</b>. Also turn on AuraDesk in <i>System Settings → Privacy &amp; Security → Accessibility</i>.</li>
+      <li>To use it over Wi-Fi, also turn on <b>Also allow over Wi-Fi (when off, only over a USB cable)</b> (Mac: <b>Allow over Wi-Fi too (when off, only over USB cable)</b>).</li>
+    </ul></li>
+  <li><b>Pair keys once</b> — either connect the glasses with a USB cable once, or pair wirelessly (below). This stores a key that only this PC and these glasses know.</li>
+  <li><b>On the glasses:</b> <b>⚙ Settings</b> › <b>⌨ Input</b> › turn on <b>Send to PC</b>.</li>
+  <li><b>On the PC:</b> click <b>Allow</b> in the window that appears. It asks every time input starts and denies automatically after 30 seconds.</li>
+</ol>
+
+<h3>Pair keys without a cable</h3>
+<ol>
+  <li>Turn on the PC setting from step 1 above.</li>
+  <li>Connect the glasses over Wi-Fi, then turn on <b>Send to PC</b> (or press <b>Pair keys wirelessly</b> if it is already on).</li>
+  <li>The glasses and the PC window show the <b>same 6-digit number</b>. If they match, click <b>Numbers match · Allow</b> on Windows (<b>Same · Allow</b> on Mac) and press <b>Numbers match</b> on the glasses, in any order.</li>
+  <li>Input starts right away. Allowing also turns on the PC's Wi-Fi input setting.</li>
+</ol>
+<div class="card warn">If the numbers differ, or a pairing window appears on the PC when you did not start one, click <b>Don't match · Deny</b> (Mac: <b>Different · Deny</b>). Another device on the same Wi-Fi may be trying to get in. Repeated denials lock pairing for a while (5 seconds, then 30 seconds, then 5 minutes). If you are suddenly asked to pair again, be suspicious; a USB cable is the safest way to pair.</div>
+
+<h3>While you use it</h3>
+<ul>
+  <li>Windows shows a small <b>⌨ Glasses input active</b> window at the top right of the PC screen with a <b>Disconnect</b> button. If it covers a game, tick <b>Hide the input indicator window (tray only)</b>. On Mac the menu bar icon changes to a keyboard; its menu has <b>Disconnect glasses input (⌃⌥F12)</b>.</li>
+  <li>On the glasses, the control window shows <b>⌨ Controlling PC</b> with a <b>Stop</b> button; press <b>Resume</b> to continue.</li>
+  <li>After you stop, cancel or deny, input does not restart by itself when the connection comes back. Press <b>Resume</b>, or <b>Restart</b> (after a denial: <b>Ask again</b>) under <b>⚙ Settings</b> › <b>⌨ Input</b>.</li>
+  <li><b>Disconnect:</b> on the PC keyboard <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F12</kbd> (Mac <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F12</kbd>, with <kbd>fn</kbd> on MacBook and Apple keyboards); on the glasses keyboard <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; or the tray item <b>Disconnect glasses input (Ctrl+Alt+F12)</b>. If another program already uses Ctrl+Alt+F12, the indicator window and tray menu show the combination that works.</li>
+  <li>If keys behave oddly, use <b>🔍 Test keys</b> under <b>⌨ Input</b>. Keys you press there are shown on screen and not sent to the PC.</li>
+</ul>
+
+<h3>What it cannot do</h3>
+<ul>
+  <li>Administrator prompts (UAC), <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>, the lock and sign-in screens, and secure keyboards on banking/payment sites. On Mac it also does not reach password fields (secure input).</li>
+  <li>The glasses take some shortcuts first, such as the Win key and <kbd>Alt</kbd>+<kbd>Tab</kbd>, so they do not reach the PC.</li>
+  <li>On Mac, the Korean/English key is sent as Caps Lock.</li>
+  <li>Windows: input does not reach programs running as administrator (windows titled "Administrator:", Task Manager). To allow that, click <b>Install helper</b> under <b>Input to admin windows too (optional)</b> (one administrator prompt). Remove it with <b>Remove</b>. If the program says the helper is an old version, click <b>Reinstall</b>.</li>
+</ul>
+
+<h3>Puck mouse</h3>
+<p>Turn on <b>Puck mouse</b> under <b>⚙ Settings</b> › <b>⌨ Input</b> to control the PC cursor with the puck, so you can travel with just a keyboard and the puck. It works while PC input is active.</p>
+<ul>
+  <li>Point = cursor · press = click · press twice quickly = double-click · press and move = drag · hold 0.6 s = right click · two-finger swipe = scroll wheel (<b>Wheel: slow</b> / <b>Wheel: normal</b> / <b>Wheel: fast</b>).</li>
+  <li>While it is on you cannot move screens by hand. Toggle it with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> on the glasses keyboard or the <b>🖱 Puck</b> button on the control window.</li>
+  <li>Works in full space and window mode, and on curved screens.</li>
+</ul>
+
+<h3>Using a laptop with the lid closed</h3>
+<ul>
+  <li>With the lid closed you cannot click <b>Allow</b>. Before closing it, tick <b>Don't ask again for these glasses (when using the laptop closed)</b> in the allow window and click <b>Allow</b>. Those glasses then start without asking (Windows shows a tray notice; on Mac the menu bar icon changes).</li>
+  <li>Set the laptop's power option for closing the lid to "Do nothing", or it will sleep. With virtual monitors, the glasses still show screens with the lid closed.</li>
+  <li>"Don't ask again" is undone when you disconnect from the PC side, turn input off on the PC, or use <b>Ask again for all</b> or <b>Clear saved keys</b>. While working with the lid closed, stop with the glasses keyboard (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) rather than disconnecting on the PC.</li>
+</ul>
+<div class="card warn">Only do this with your own glasses. Whoever holds those glasses can then control the PC without approval at the PC. With Wi-Fi input allowed as well, they do not even need to touch the PC. If you lose the glasses, use <b>Clear saved keys</b> on the PC.</div>
+
+<!-- ============================================================ -->
+<h2 id="pad">8. Gamepad (experimental, Windows only)</h2>
+<p>A Bluetooth gamepad connected to the puck can act as one <b>Xbox 360 controller</b> on a Windows PC. Game rumble comes back to the gamepad.</p>
+<div class="card warn"><b>Experimental.</b> Off by default on both sides; with it off, nothing changes. The PC side has been tested with a virtual pad only; a real pad on the puck has not been tested end to end yet. No game or pad is guaranteed to work. Not available on Mac. It may be removed in a later version if nobody uses it.</div>
+<h3>Turn it on</h3>
+<ol>
+  <li>Keyboard &amp; mouse input must already work (section 7). The gamepad travels over that connection.</li>
+  <li>PC: <b>Advanced settings</b> › <b>Keyboard and mouse</b> › <b>🧪 Lab · glasses gamepad (v0.7)</b> › tick <b>Use a gamepad attached to the glasses as an Xbox 360 pad on this PC (off by default)</b>.</li>
+  <li>If it says <b>Driver: missing</b>, click <b>Install driver</b> once. It downloads the official ViGEmBus installer from GitHub, verifies it, and shows one administrator prompt. Many PCs already have ViGEmBus from other tools; then it shows <b>Driver: present</b>. Automatic install does not work on a standard (non-admin) Windows account.</li>
+  <li>Glasses: <b>⚙ Settings</b> › <b>⌨ Input</b> › <b>🧪 Lab · Gamepad to PC</b> › turn on <b>Send gamepad</b>.</li>
+  <li>Start PC input as usual. When the card shows <b>🎮 Sending — …</b>, the PC has an Xbox 360 controller, and the PC shows <b>🎮 Virtual Xbox 360 pad plugged in</b>.</li>
+</ol>
+<h3>Status line on the glasses</h3>
+<table>
+  <tr><th>Glasses shows</th><th>What to do</th></tr>
+  <tr><td>No gamepad — connect one in the glasses' Bluetooth settings</td><td>Pair the pad with the puck. If it is paired, press a button on it once (the first pad that sends a button is used).</td></tr>
+  <tr><td>Mac is not supported yet (Windows PC only)</td><td>You are connected to a Mac. Gamepad works on Windows only.</td></tr>
+  <tr><td>PC app update required (v0.7 or later)</td><td>Update the Windows program.</td></tr>
+  <tr><td>Lab is off on the PC — …</td><td>Tick the Lab option on the PC (step 2).</td></tr>
+  <tr><td>No driver on the PC — …</td><td>Click <b>Install driver</b> on the PC.</td></tr>
+  <tr><td>… connected — will send once keyboard &amp; mouse input starts</td><td>PC input has not started or is paused.</td></tr>
+  <tr><td>The PC could not create a virtual gamepad</td><td>Click <b>Check again</b> on the PC or restart the PC, then try again.</td></tr>
+</table>
+<h3>Test, layout and rumble</h3>
+<ul>
+  <li><b>🎮 Test gamepad</b> on the glasses shows buttons, sticks and triggers (nothing goes to the PC). <b>Rumble test</b> buzzes the pad for 0.3 s.</li>
+  <li>On the PC, press <kbd>Win</kbd>+<kbd>R</kbd>, run <code>joy.cpl</code> and open the controller's properties, or use Steam's controller test.</li>
+  <li><b>Button layout (saved per gamepad)</b>: <b>Standard</b>, <b>Nintendo style</b> (swaps A↔B and X↔Y), or <b>Custom…</b> (tap an Xbox button row, then press the pad button). <b>Reset</b> returns to standard. <b>Swap left/right sticks</b> is also available. No dead zone is added; set it in the game.</li>
+  <li><b>Rumble</b> switch turns vibration off. Rumble stops when input stops or the PC goes quiet for 2.5 s.</li>
+</ul>
+<h3>Stop</h3>
+<ul>
+  <li>Hold <b>Back (Select) + Start for 2 seconds</b> to pause all PC input (keyboard, mouse, pad); hold again to resume.</li>
+  <li>While paused, the PC's pad stays plugged in with buttons released and sticks centered, so games do not show "controller disconnected".</li>
+  <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F12</kbd> on the PC removes the virtual pad together with keyboard and mouse input.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+  <li>One pad only (no two-player). Joy-Con left and right cannot be combined.</li>
+  <li>DualSense/DualShock touchpad, gyro and trigger rumble do not work; the PC always sees an Xbox 360 pad.</li>
+  <li>Games with anti-cheat may block virtual pads. The Guide/Home button may be taken by the glasses system.</li>
+  <li>To remove ViGEmBus: Windows <i>Settings → Apps → ViGEm Bus Driver</i>. AuraDesk never removes it because other programs may share it.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="video">9. Video player</h2>
+<p>Open the <b>🎬 Video</b> tab. Under <b>Where are your videos?</b> pick <b>PC</b>, <b>NAS</b> or <b>Puck (on device)</b>. While you are in the Video tab, the PC screens are paused to save power.</p>
+
+<h3>Sources</h3>
+<ul>
+  <li><b>PC shared folder.</b> Windows: <b>Home</b> › <b>Video shared folders</b> › <b>Add shared folder</b>. Mac: <b>Quick settings</b> › <b>Add shared folder</b>. Then pick the folder in the glasses under <b>PC</b>. Works over USB and Wi-Fi.</li>
+  <li><b>NAS (SMB).</b> Plays straight from the NAS over Wi-Fi, no PC needed.
+    <ol>
+      <li>In the Video tab, open <b>⚙ Settings</b> and find the <b>NAS (SMB)</b> card. (If no NAS is set up yet, the NAS source shows <b>🔍 Find NAS</b> and <b>NAS settings</b> buttons.)</li>
+      <li>Press <b>🔍 Find NAS on this network</b>. It searches for about 5 seconds and lists SMB servers on the same Wi-Fi. Tap yours to fill in the address. You can also type the address.</li>
+      <li>Enter the account (<b>Username (empty = guest)</b>, <b>Password</b>). <b>Shared folders (empty = auto)</b> can stay empty.</li>
+      <li>Press <b>Save and open</b>. The shared folders are listed automatically.</li>
+    </ol>
+    If nothing is found, check that you are on the same Wi-Fi and that SMB file sharing is turned on in the NAS.</li>
+  <li><b>Puck (on device)</b> has two places:
+    <ul>
+      <li><b>Downloads</b> — videos you downloaded to the puck in AuraDesk.</li>
+      <li><b>All videos on the puck (by folder)</b> — every video on the puck, grouped by folder. The first time, Android asks for access to videos (the "Videos" permission only, not "All files"). If you declined, use <b>Ask again</b> or <b>Open app settings</b>.</li>
+    </ul></li>
+  <li><b>Open from another app.</b> Tap a video in the XR file manager, or share a video from any app, and choose AuraDesk. It plays in the AuraDesk player, even if AuraDesk is already open. The 3D/VR format is still detected from the file name.</li>
+  <li><b>Open from URL.</b> The Video tab's <b>⚙ Settings</b> also has <b>Open from URL</b> for an http(s) video address.</li>
+</ul>
+
+<h3>Browsing</h3>
+<ul>
+  <li><b>🔍 Search</b> filters the current folder by name. Press the keyboard's search key (or <b>🔍 Search subfolders</b>) to search subfolders too. <b>✕ Close</b> returns to the list.</li>
+  <li><b>Sort:</b> cycles <b>By name</b>, <b>Newest first</b>, <b>Oldest first</b>. <b>← Up</b> and <b>⟳ Refresh</b> navigate.</li>
+</ul>
+
+<h3>Download to the puck</h3>
+<ul>
+  <li>In a PC or NAS list, press <b>⬇ Download</b> on a file. Matching subtitle files and downloaded online subtitles come along. Several files download one after another, with progress, speed, time left and <b>Cancel</b>. Finished files show <b>✓ Downloaded</b>.</li>
+  <li>An interrupted or canceled file resumes when you press <b>⬇ Download</b> again.</li>
+  <li>Watch them under <b>Puck (on device)</b> › <b>Downloads</b> (free space is shown). To delete, press <b>🗑 Delete</b> and then <b>Really delete</b>.</li>
+  <li>Downloads are stored in the app's own folder, so <b>uninstalling the app deletes them</b>. Downloading continues while you take the glasses off, as long as the app stays open.</li>
+</ul>
+
+<h3>Player bar and seek bar</h3>
+<ul>
+  <li>When a video starts, the control window hides and a thin player bar appears under the video. It hides after 5 seconds without use during playback. Tap the video to hide or show the bar.</li>
+  <li>Top row: current time, seek line, total time. Click anywhere on the line to jump there, or drag from anywhere. A time bubble shows above the pointer. If you pause while dragging, that frame is previewed. Releasing does not jump if your hand slips. Scrolling with the puck over the bar moves 5 seconds.</li>
+  <li>Bottom row: the subtitle chip (<b>💬 Subtitles</b> or <b>Subtitles off</b>) and <b>Audio</b> · ⏮ ↺10 ⏯ 30↻ ⏭ · the format chip (it shows the current format, for example "2D") and <b>☰</b> (back to the control window and file list).</li>
+  <li>The chips open a large panel above the bar. Press the same chip again or ✕ to close.</li>
+  <li>Playback resumes where you left off, and the next file in the folder plays automatically. In the control window you also get <b>☰ List</b>, <b>▭ Hide window</b>, −10 / +10, <b>To 2D</b>, <b>Subtitles</b> and <b>Distance</b>.</li>
+</ul>
+
+<h3>3D and VR formats</h3>
+<p>Formats: <b>Auto</b>, <b>2D</b>, <b>Side-by-side Half</b>, <b>Side-by-side Full</b>, <b>Top-bottom Half</b>, <b>Top-bottom Full</b>, <b>Spatial video</b> (MV-HEVC), <b>VR180</b>, <b>VR360</b>. Choose one in the format chip's panel (titled <b>Screen</b>) or with <b>Format: … ▾</b> in the control window. Your choice is saved per file.</p>
+<p>With <b>Auto</b>, AuraDesk decides in this order: your manual choice → the file's own metadata (MKV stereo mode, MP4 spherical/stereo tags, MV-HEVC) → the <b>file name</b> → the frame shape (about 32:9 is treated as Side-by-side Full, about 16:18 as Top-bottom Full) → 2D.</p>
+<p><b>File-name rules</b> (upper or lower case both work; a tag only counts as a separate word, separated by dots, spaces, dashes, underscores or brackets — so <code>360p</code> does not count):</p>
+<table>
+  <tr><th>Tag in the file name</th><th>Plays as</th></tr>
+  <tr><td><code>HSBS</code>, <code>H-SBS</code>, <code>HALF-SBS</code>, or just <code>SBS</code></td><td>Side-by-side Half</td></tr>
+  <tr><td><code>FSBS</code>, <code>F-SBS</code>, <code>FULL-SBS</code></td><td>Side-by-side Full</td></tr>
+  <tr><td><code>HOU</code>, <code>H-OU</code>, <code>HTAB</code>, <code>HALF-OU</code></td><td>Top-bottom Half</td></tr>
+  <tr><td><code>FOU</code>, <code>F-OU</code>, <code>FULL-OU</code></td><td>Top-bottom Full</td></tr>
+  <tr><td><code>LR</code> (side-by-side) or <code>OU</code>, <code>TAB</code>, <code>TB</code> (top-bottom)</td><td>Half SBS / Half OU — only if the name also has <code>3D</code>, <code>180</code> or <code>360</code>. A word after the last dash (a release-group name, e.g. <code>x264-TB</code>) is ignored.</td></tr>
+  <tr><td><code>180</code> or <code>VR180</code></td><td>VR180: side-by-side by default; top-bottom if a top-bottom tag is present; 2D if <code>MONO</code> or <code>2D</code> is present</td></tr>
+  <tr><td><code>360</code> or <code>VR360</code></td><td>VR360: 2D by default; top-bottom with a top-bottom tag or with <code>3D</code>; side-by-side with a side-by-side tag</td></tr>
+  <tr><td><code>3D</code> alone</td><td>Not enough on its own (the layout is unknown) — add a layout tag</td></tr>
+</table>
+<p>Examples: <code>Movie.2019.1080p.HSBS.mkv</code> → Side-by-side Half · <code>Concert.3D.LR.mp4</code> → Side-by-side Half · <code>Beach_VR180.mp4</code> → VR180 side-by-side · <code>Trip.360.3D.mp4</code> → VR360 top-bottom · <code>City_360.mp4</code> → VR360 2D. 3D videos start at least 4 m away to be easier on the eyes.</p>
+
+<h3>Adjusting 3D and the picture</h3>
+<p>In the Video tab, <b>⚙ Settings</b> › has a <b>3D · Screen</b> card:</p>
+<ul>
+  <li>If the 3D image looks doubled, adjust <b>Focus</b> (tap the value to reset). If depth looks inside out, turn on <b>Swap left/right eyes</b>. To watch a 3D file flat, use <b>To 2D</b>.</li>
+  <li><b>Size</b>, <b>Height</b>, and <b>Keep apparent size</b> / <b>Fixed size</b>. The bar's <b>Screen</b> panel also has <b>Video size</b>.</li>
+  <li><b>Curvature</b> bends the video in 10% steps; at 100% it wraps around you so both edges are as close as the center. Tap the value to make it flat again. It applies to 2D videos and to 3D watched <b>To 2D</b>; side-by-side and top-bottom 3D stay flat so the depth is not distorted (the value shows <b>(3D flat)</b>), and VR keeps its own sphere.</li>
+</ul>
+<h3>VR180 / VR360</h3>
+<ul>
+  <li>Open the format chip's <b>Screen</b> panel. <b>VR distance</b> sets the distance to the front of the sphere from 3 to 16 m (− closer, + farther; tap the value for 10 m). Closer looks bigger and the edges bend a little more.</li>
+  <li><b>VR direction</b> turns the video in 15° steps (tap the value to reset). <b>Face front</b> brings it in front of you; <b>Turn around</b> rotates it 180° if front and back are swapped.</li>
+</ul>
+
+<h3>Subtitles</h3>
+<ul>
+  <li><code>.smi</code> and <code>.srt</code> files with the same name as the video load automatically. Text subtitles inside MKV files can be chosen in the subtitle panel.</li>
+  <li>If there are no subtitles, AuraDesk searches <b>OpenSubtitles</b> and attaches a file only when it exactly matches the video (<b>Auto when no subtitles</b>, on by default). No key or account is needed.</li>
+  <li>The search language list defaults to <code>ko,en</code> (Korean first). For English only, change <b>Languages (e.g. ko,en)</b> to <code>en</code> under <b>⚙ Settings</b> › <b>Online subtitles (OpenSubtitles)</b> and press <b>Save</b>. Logging in with an OpenSubtitles account there raises the daily download limit.</li>
+  <li>In the subtitle panel: <b>Size</b> and <b>Sync</b> at the top (hold to repeat; tap the value to reset; + shows subtitles later, − earlier). Sync is saved per video, also after downloading to the puck. <b>🔍 Find online</b> lists results (✓ = exact match for this file); <b>Language: … ▸</b> searches in another language; <b>🗑 Downloaded subtitles</b> deletes saved online subtitles; <b>Off</b> hides subtitles.</li>
+</ul>
+
+<h3>Audio and speed</h3>
+<ul>
+  <li>The <b>Audio</b> chip lists the audio tracks. AAC, AC3, DTS and similar audio play through the built-in FFmpeg audio decoder.</li>
+  <li><b>⚙ Settings</b> › <b>Subtitles · Audio</b>: <b>Subtitle size</b>, <b>Subtitle sync</b>, playback speed (0.75x–1.5x), <b>Switch audio track</b>, and <b>Audio: FFmpeg (toggle off/on if there is no sound)</b>.</li>
+  <li>DRM-protected video (Netflix and similar) does not play.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="quality">10. Wireless quality</h2>
+<p>If Wi-Fi is slow or stutters, lower the quality on the glasses: <b>⚙ Settings</b> › <b>📶 Connection</b> › <b>Wireless quality (cable always follows the PC setting)</b>.</p>
+<ul>
+  <li><b>Auto</b> (default): picks a starting quality from the glasses' Wi-Fi speed and the number of screens, and steps down one level if the connection keeps falling behind (the glasses tell you when it does).</li>
+  <li><b>As PC setting</b>, <b>Balanced 20Mbps</b>, <b>Saver 10Mbps</b>, <b>Lowest 5Mbps</b>: fixed choices. They never go above the PC's quality setting.</li>
+  <li>Changing it freezes the picture for about a second. <b>Wireless quality now: …</b> shows the quality in use.</li>
+  <li>Over USB, the PC's own setting is always used (<b>Advanced settings</b> › <b>Streaming and security</b> › <b>Quality</b>).</li>
+  <li>Wi-Fi quality depends on your router: stay close to a 5 GHz or 6 GHz router, or use USB for the most stable picture.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="keys">11. Keyboard shortcuts</h2>
+<table>
+  <tr><th>Where</th><th>Keys</th><th>Action</th></tr>
+  <tr><td>Windows PC (work in any program)</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>Screens farther / closer</td></tr>
+  <tr><td></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></td><td>Reset layout</td></tr>
+  <tr><td></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd></td><td>Diagnostics on/off</td></tr>
+  <tr><td></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F12</kbd></td><td>Disconnect glasses keyboard/mouse (also with Shift or Win held)</td></tr>
+  <tr><td>Mac (AuraDesk in front, menu <b>Shortcuts</b>)</td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>[</kbd> / <kbd>⌥</kbd><kbd>⌘</kbd><kbd>]</kbd></td><td><b>Move closer</b> / <b>Move farther</b></td></tr>
+  <tr><td></td><td><kbd>⌥</kbd><kbd>⌘</kbd><kbd>0</kbd></td><td><b>Reset layout</b></td></tr>
+  <tr><td>Mac (works anywhere while input is on)</td><td><kbd>⌃</kbd><kbd>⌥</kbd><kbd>F12</kbd> (+<kbd>fn</kbd> on Apple keyboards)</td><td>Disconnect glasses keyboard/mouse</td></tr>
+  <tr><td>Keyboard connected to the glasses</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>Disconnect input to the PC</td></tr>
+  <tr><td></td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd></td><td>Puck mouse on/off</td></tr>
+  <tr><td>Gamepad</td><td>Back + Start for 2 s</td><td>Pause / resume PC input</td></tr>
+</table>
+<p class="dim">On Windows, the shortcuts are ignored for distance and reset while <b>🔒 Lock layout</b> is on. While AuraDesk runs, other programs cannot use the same combinations; if another program registered one first, AuraDesk cannot use it — check the <b>Hotkeys</b> line under <b>Advanced settings</b> › <b>Status</b>.</p>
+
+<!-- ============================================================ -->
+<h2 id="trouble">12. Troubleshooting / FAQ</h2>
+<table>
+  <tr><th>Problem</th><th>Check</th></tr>
+  <tr><td>Nothing happens when I plug in USB</td><td>Is it a data cable (most common cause)? Use a port directly on the PC. Is USB debugging on? Did the glasses show a debugging prompt? On Windows, is adb downloaded (see 2.2)?</td></tr>
+  <tr><td>PC program says to allow USB debugging / device "unauthorized"</td><td>The debugging prompt on the glasses was not accepted. Unplug, plug in again, and allow it.</td></tr>
+  <tr><td>My PC does not appear in <b>Find PC (Wi-Fi)</b></td><td>Press <b>Pair over Wi-Fi</b> (Mac: <b>Wi-Fi pairing</b>) on the PC first. Same Wi-Fi network? On Windows, allow the program for Private networks in the firewall. Try <b>Enter PC IP manually</b> (the PC's address is shown next to <b>Allow Wi-Fi</b>).</td></tr>
+  <tr><td>Windows shows an orange "Free tools need to be downloaded" banner</td><td>Click <b>Download</b>. ffmpeg is required to send screens. If the download fails, check the internet connection and try again.</td></tr>
+  <tr><td>Screens are too far, or I cannot see them</td><td><b>⌖ Face front</b>. If that is not enough, <b>⚙ Settings</b> › <b>🖥 Screen</b> › <b>Move all screens (space origin)</b> › <b>Forward/back</b>.</td></tr>
+  <tr><td>The picture stutters</td><td>USB is more stable than Wi-Fi. On Wi-Fi, move closer to a 5 GHz/6 GHz router or lower <b>Wireless quality</b>.</td></tr>
+  <tr><td>No PC sound on the glasses</td><td>Is <b>🔊 PC audio</b> on? Is the PC program up to date? On Mac, Screen Recording permission is required for audio too.</td></tr>
+  <tr><td>PC speakers stayed muted</td><td>Start the PC program again; it restores them (this happens if the program was killed while sending sound).</td></tr>
+  <tr><td>PC sound crackles</td><td>Try USB. If it continues, send the diagnostic log and say whether you were on USB or Wi-Fi.</td></tr>
+  <tr><td>A gray virtual monitor stays in Windows after quitting</td><td>Start AuraDesk and click <b>Yes</b> in <b>AuraDesk — Turn virtual monitors off completely</b>. If it does not appear, click <b>Apply</b> under <b>Virtual monitors</b> once.</td></tr>
+  <tr><td>Virtual monitor <b>Apply</b> fails with "pnputil … 0x0000048F"</td><td>Click Yes in the administrator prompt; it fixes itself (can take about a minute). If not, restart the PC and click <b>Apply</b> again.</td></tr>
+  <tr><td>Video plays sound but no picture</td><td>Press <b>⌖ Face front</b> to bring the video in front of you.</td></tr>
+  <tr><td>Video picture but no sound</td><td>Toggle <b>Audio: FFmpeg (toggle off/on if there is no sound)</b> in the Video tab's <b>⚙ Settings</b>, then reopen the video.</td></tr>
+  <tr><td>Neither the player bar nor the control window is visible</td><td>Tap the video once. If that does not help, close and reopen the app.</td></tr>
+  <tr><td>No online subtitles found</td><td>Change the language (<b>Language: … ▸</b>), or rename the file closer to the original title.</td></tr>
+  <tr><td>A 3D/VR video shows in the wrong format</td><td>Pick the format manually in the format chip's panel (saved per file), or rename the file with a tag from the table in section 9.</td></tr>
+  <tr><td>NAS not found</td><td>Same Wi-Fi? SMB file sharing on in the NAS? You can always type the address.</td></tr>
+  <tr><td>Glasses keyboard does not reach the PC</td><td>Read the status line under <b>⚙ Settings</b> › <b>⌨ Input</b>. "Connect once with a USB cable (first time only)" → connect by USB or use <b>Pair keys wirelessly</b>. "Off on the PC" → turn input on in the PC program. "Wi-Fi input is off" → turn on the PC's Wi-Fi input option. On Mac, check the Accessibility permission (after an update, turn AuraDesk off and on there).</td></tr>
+  <tr><td>Puck mouse does nothing</td><td>It only works while PC input is active (<b>⌨ Controlling PC</b>).</td></tr>
+  <tr><td>Input does not reach admin windows / "The helper is an old version"</td><td><b>Advanced settings</b> › <b>Keyboard and mouse</b> › <b>Install helper</b> or <b>Reinstall</b>.</td></tr>
+  <tr><td>Real monitor did not come back after taking off the glasses (Windows)</td><td>See section 6, "Getting the real monitor back". Press <kbd>Win</kbd>+<kbd>P</kbd> on the PC keyboard if needed.</td></tr>
+  <tr><td>Gamepad does not appear on the PC</td><td>Read the status line in the <b>🧪 Lab · Gamepad to PC</b> card (section 8). PC input must be active.</td></tr>
+  <tr><td>Something else</td><td>Windows: <b>Advanced settings</b> › <b>Diagnostic log</b> › <b>Open log.txt</b> (<code>%APPDATA%\AuraDesk\log.txt</code>). Mac: <b>Advanced settings</b> › <b>Diagnostic log</b> › <b>Copy log</b>. Send it to <a href="mailto:cholamb.ieum@gmail.com">cholamb.ieum@gmail.com</a>.</td></tr>
+</table>
+
+<!-- ============================================================ -->
+<h2 id="uninstall">13. Uninstall</h2>
+<h3>Glasses</h3>
+<p>Uninstall AuraDesk like any app. This also deletes its settings, pairings, NAS login and the videos in <b>Downloads</b>.</p>
+<h3>Windows — do these before deleting the AuraDesk folder</h3>
+<ol>
+  <li><b>Advanced settings</b> › <b>Virtual monitors</b> › <b>Remove driver</b> (one administrator prompt). This removes the Virtual Display Driver and AuraDesk's scheduled tasks for it. Its settings folder <code>C:\VirtualDisplayDriver</code> is kept.</li>
+  <li>If you installed the admin helper: <b>Advanced settings</b> › <b>Keyboard and mouse</b> › <b>Remove</b>. (By hand: delete the <code>AuraDesk\InputHelper</code> task in Task Scheduler and the folder <code>C:\Program Files\AuraDesk\InputHelper</code>.)</li>
+  <li>Untick <b>Run when Windows starts (in the tray)</b>, then quit with <b>Exit</b> in the tray menu.</li>
+  <li>Delete the AuraDesk folder. Optionally delete <code>%APPDATA%\AuraDesk</code> (settings and log) and <code>%LOCALAPPDATA%\AuraDesk</code> (downloaded ffmpeg and adb).</li>
+  <li>If you installed ViGEmBus for the gamepad and nothing else uses it: <i>Settings → Apps → ViGEm Bus Driver → Uninstall</i>.</li>
+</ol>
+<p class="dim">Before a major GPU or chipset driver update, removing the virtual display driver first is the safe option (official recommendation of the driver project).</p>
+<h3>Mac</h3>
+<p>Quit AuraDesk and delete <code>AuraDesk.app</code>. Virtual monitors disappear when the app quits. You can remove AuraDesk from the Screen Recording and Accessibility lists in System Settings.</p>
+
+<!-- ============================================================ -->
+<h2 id="notes">14. Good to know</h2>
+<ul>
+  <li>AuraDesk is an independent project, not affiliated with or endorsed by XREAL or Google. The APK and PC programs are not store-reviewed or code-signed, so install warnings appear.</li>
+  <li>Some Mac features (keyboard/mouse input, puck mouse) have had less real-device testing than on Windows. Please report what works and what does not.</li>
+  <li>USB use needs USB debugging on the puck. Some banking apps may detect this.</li>
+  <li>Depending on the PC or laptop, the puck may not charge fully while connected by USB.</li>
+  <li>The video player is for your own files. DRM-protected content is not supported.</li>
+  <li>Your screens, audio, input and video files travel only between your glasses and your own PC or NAS. See the <a href="privacy.html">privacy policy</a>.</li>
+  <li>Online subtitles come from <a href="https://www.opensubtitles.org">OpenSubtitles</a>; subtitle copyrights belong to their authors.</li>
+  <li>The glasses app's FFmpeg audio decoder is built in an LGPL configuration: <a href="ffmpeg/">notices and FFmpeg source</a>.</li>
+</ul>
+<p class="dim"><a href="index.html">AuraDesk home</a> · <a href="privacy.html">Privacy policy</a> · Contact: <a href="mailto:cholamb.ieum@gmail.com">cholamb.ieum@gmail.com</a></p>
+</main>
+</body>
+</html>
