@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.8.2 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 0.8.3 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -24,12 +24,12 @@
 <main>
 <p class="dim"><a href="index.html">← AuraDesk home</a></p>
 <h1>AuraDesk — User manual</h1>
-<p class="dim">Last updated: December 7, 2026 · for version 0.8.2</p>
+<p class="dim">Last updated: December 8, 2026 · for version 0.8.3</p>
 
 <div class="card">
   <p>AuraDesk shows up to three screens of your Windows PC or Mac on XREAL Aura glasses, over a USB cable or your home Wi-Fi, and plays videos from your PC, NAS or the puck in 2D, 3D and VR180/360.
   It has two parts: the <b>glasses app</b> (on the puck) and the <b>PC program</b> (Windows or Mac). Install the glasses app and one PC program.</p>
-  <p class="dim" style="margin-bottom:0">Language: the glasses app and the Mac program follow the system language (Korean if the system is Korean, English otherwise). On Windows the program follows the Windows language by default; you can change it in <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Language</b> (<b>Auto (Windows language)</b>, 한국어 or English) and then restart AuraDesk. Labels in this manual are the English ones.</p>
+  <p class="dim" style="margin-bottom:0">Language (new in 0.8.3: Japanese and French): the glasses app and the Mac program follow the system language — Korean, Japanese, French, or English for any other language. On the Mac the first supported language in the system's preferred language list is used. On Windows the program follows the Windows display language by default; you can change it in <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Language</b> (<b>Auto (Windows language)</b>, 한국어, English, 日本語 or Français) and then restart AuraDesk. Labels in this manual are the English ones.</p>
 </div>
 
 <div class="card toc">
@@ -65,9 +65,9 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.8.2.apk</code> — the glasses app</li>
-  <li><code>AuraDesk-Windows-0.8.2.zip</code> — the Windows program</li>
-  <li><code>AuraDesk-macOS-0.8.2.zip</code> — the Mac program</li>
+  <li><code>AuraDesk-Glasses-0.8.3.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Windows-0.8.3.zip</code> — the Windows program</li>
+  <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
 
 <h3>2.1 Glasses app (APK)</h3>
@@ -80,13 +80,13 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.8.2.apk</code></li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.8.3.apk</code> for a first install. To update over 0.8.0–0.8.2, run <code>adb install -r AuraDesk-Glasses-0.8.3.apk</code>.</li>
 </ol>
-<div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.2 cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
+<div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.3 cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
 <h3>2.2 Windows program</h3>
 <ol>
-  <li>Unzip <code>AuraDesk-Windows-0.8.2.zip</code> anywhere. Keep the <code>tools</code> folder next to <code>AuraDesk.Streamer.exe</code>.</li>
+  <li>Unzip <code>AuraDesk-Windows-0.8.3.zip</code> anywhere. Keep the <code>tools</code> folder next to <code>AuraDesk.Streamer.exe</code>.</li>
   <li>Run <code>AuraDesk.Streamer.exe</code>. The program is not code-signed, so SmartScreen may warn: click <i>More info → Run anyway</i>.</li>
   <li>If Windows Firewall asks, allow <b>Private networks</b> only. Wi-Fi connections need this.</li>
   <li><b>First run — download tools.</b> ffmpeg and adb are no longer bundled. An orange banner on the <b>Home</b> tab says <b>Free tools need to be downloaded (…)</b>. Click <b>Download</b> and confirm with <b>Yes</b>. AuraDesk downloads pinned versions from the official publishers (ffmpeg from Gyan.dev's GitHub release, adb from Google), checks size and SHA-256, and stores them in <code>%LOCALAPPDATA%\AuraDesk\tools</code>. No administrator rights are needed and no restart.
@@ -101,17 +101,16 @@
 
 <h3>2.3 Mac program</h3>
 <ol>
-  <li>Unzip <code>AuraDesk-macOS-0.8.2.zip</code> and move <code>AuraDesk.app</code> to <i>Applications</i>. It is a Universal app (Apple silicon and Intel).</li>
+  <li>Unzip <code>AuraDesk-macOS-0.8.3.zip</code> and move <code>AuraDesk.app</code> to <i>Applications</i>. It is a Universal app (Apple silicon and Intel).</li>
   <li>The app is not notarized, so a normal double-click is blocked the first time:
     <ul>
       <li><b>macOS 15 or later:</b> double-click once so it gets blocked, then open <i>System Settings → Privacy &amp; Security</i> and click <i>Open Anyway</i> near the bottom. The button only shows for about an hour after the block. Right-click → Open does not work on macOS 15.</li>
       <li><b>macOS 14:</b> right-click <i>AuraDesk.app → Open</i>.</li>
       <li>From Terminal: <code>xattr -dr com.apple.quarantine /Applications/AuraDesk.app</code></li>
     </ul></li>
-  <li>Allow <b>Screen Recording</b> (<i>System Settings → Privacy &amp; Security → Screen Recording</i>), then restart the app. In AuraDesk, <b>Advanced settings</b> › <b>Screen Recording permission</b> has <b>Request permission</b> and <b>Open System Settings</b> buttons. PC audio on the glasses also needs this permission.</li>
+  <li>Allow <b>Screen Recording</b> (<i>System Settings → Privacy &amp; Security → Screen Recording</i>), then restart the app. In AuraDesk, <b>Advanced settings</b> › <b>Screen Recording permission</b> has <b>Request permission</b> and <b>Open System Settings</b> buttons. PC audio on the glasses also needs this permission. After an update, if AuraDesk says there is no permission although Screen Recording is on, remove AuraDesk from the Screen Recording list with <b>−</b> and add it again, then restart the app.</li>
   <li>Allow <b>Local Network</b> access when macOS asks (needed for Wi-Fi).</li>
 </ol>
-<p class="dim">The macOS permission prompts may show their explanation text in Korean. That is expected in 0.8.2.</p>
 
 <!-- ============================================================ -->
 <h2 id="usb">3. Connect by USB</h2>
@@ -136,13 +135,21 @@
   <li>A PIN can be used once. After 5 wrong tries it is discarded; click the pairing button again.</li>
   <li>If <b>Allow Wi-Fi</b> is on, a USB connection also sets up Wi-Fi. When you unplug the cable, the glasses continue over Wi-Fi, and when you plug it back in they switch to USB.</li>
   <li>More options on the glasses: <b>⚙ Settings</b> › <b>📶 Connection</b> has <b>Find PC</b>, <b>Reconnect</b>, and <b>Enter PC IP manually</b> with <b>Save &amp; connect</b>.</li>
-  <li>To make every paired device pair again: <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Token</b> › <b>Regenerate (paired devices must pair again)</b>.</li>
+  <li>To make every paired device pair again: <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Token</b> › <b>Regenerate (paired devices must pair again)</b> (Mac: <b>Regenerate</b>). New in 0.8.3: this also undoes <b>Don't ask again</b> for every pair of glasses (section 7).</li>
 </ul>
 <div class="card warn"><b>Do not pair on public Wi-Fi</b> (cafés, hotels). Another device on the same network could see the PIN. Pair once at home. Many public networks also block devices from talking to each other, so the connection may not work at all there — use USB instead.</div>
 
 <!-- ============================================================ -->
 <h2 id="desktop">5. Desktop tab basics</h2>
-<p>The glasses app has a small <b>control window</b>. The top row has <b>🖥 Desktop</b>, <b>🎬 Video</b>, <b>⌖ Face front</b> and <b>⚙ Settings</b>. Toggle buttons are highlighted when they are on.</p>
+<p>The glasses app has a small <b>control window</b>. The top row has <b>🖥 Desktop</b>, <b>🎬 Video</b>, <b>⌖ Face front</b> and <b>⚙ Settings</b>. In full space it also has two small buttons at the right end: <b>📌</b> and <b>—</b> (new in 0.8.3, see below). Toggle buttons are highlighted when they are on.</p>
+
+<h3>Pin or minimize the control window (new in 0.8.3)</h3>
+<p>These two buttons are only in full space (not in window mode).</p>
+<ul>
+  <li><b>📌 Pin.</b> While it is on, the app never moves the control window by itself, and tapping a screen does not hide it. The window moves only when you press <b>⌖ Face front</b> or <b>Reset layout</b>, or when you drag it yourself. The setting is remembered. Right after the app starts, the window is still placed once below the screens.</li>
+  <li><b>— Minimize.</b> Collapses the control window to a small <b>▣ AuraDesk</b> button in the same place. Press it to bring the window back. The window also opens by itself when something needs you: the connection is lost, the PC rejects the connection or PIN, a keyboard-mouse allow prompt or key pairing, a ⚠ notice, or a video playback error. It always starts expanded.</li>
+  <li>With the window pinned, opening a video keeps the control window visible. Press <b>▭ Hide window</b> to see the player bar.</li>
+</ul>
 
 <h3>Control window on the Desktop tab</h3>
 <ul>
@@ -162,9 +169,9 @@
   <tr><td>Resize a screen</td><td>Pinch a corner and pull, or use <b>Size</b> − / +.</td></tr>
   <tr><td>Make a virtual monitor portrait or landscape</td><td>Pinch a corner and drag it tall (portrait) or wide (landscape).</td></tr>
   <tr><td>Line up portrait screens</td><td>With <b>Remove gaps</b> on, grab a portrait screen and push it up or down. On release it snaps to the top, middle or bottom edge of its neighbor.</td></tr>
-  <tr><td>Hide or show the control window</td><td>Tap a PC screen briefly. If the control window is hidden behind screens, the tap brings it out below them.</td></tr>
+  <tr><td>Hide or show the control window</td><td>Tap a PC screen briefly. If the control window is hidden behind screens, the tap brings it out below them. With <b>📌</b> on, a tap never hides it (if it was hidden, the tap only shows it again in place). To get it out of the way, use <b>—</b> or <b>▭ Hide window</b> (in the video controls).</td></tr>
   <tr><td>Lost your screens</td><td>Press <b>⌖ Face front</b>. Screens and the control window come to where you are looking. Pressing it again keeps the same place.</td></tr>
-  <tr><td>Control window also lost</td><td>Close the app and open it again; the control window appears in front of you.</td></tr>
+  <tr><td>Control window also lost</td><td>Close the app and open it again; the control window appears in front of you, even if it was pinned.</td></tr>
 </table>
 
 <h3>⚙ Settings › 🖥 Screen</h3>
@@ -173,7 +180,7 @@
   <li><b>Screen size when changing distance</b>: <b>Keep apparent size</b> or <b>Fixed size</b>.</li>
   <li><b>Move all screens (space origin)</b>: <b>Forward/back</b> and <b>Up/down</b>. Use this if the screens are too far or out of reach.</li>
   <li><b>Diagnostics</b>: shows connection, fps and bitrate details.</li>
-  <li><b>Reset layout</b>: press, then press again (<b>Press again to reset</b>).</li>
+  <li><b>Reset layout</b>: press, then press again (<b>Press again to reset</b>). The control window moves below the new layout, even when pinned.</li>
   <li><b>View mode</b>: <b>🥽 Full space</b> or <b>🪟 Window mode</b> (below).</li>
 </ul>
 <p>The other settings tabs are <b>⌨ Input</b> (keyboard, mouse, puck mouse, gamepad), <b>📶 Connection</b> (find PC, reconnect, wireless quality) and <b>ℹ About</b>.</p>
@@ -226,6 +233,7 @@
   <li>Nothing to install. In <b>Quick settings</b>, pick the <b>Number of virtual monitors</b> (up to 3) and click <b>Apply</b>.</li>
   <li>They disappear when the app quits and come back with the same count when it starts.</li>
   <li><b>Advanced settings</b> › <b>Virtual monitor details</b>: <b>New virtual monitor resolution</b>, <b>Add one</b>, <b>To portrait</b> / <b>To landscape</b>, <b>Remove</b>.</li>
+  <li>Ultrawide virtual monitors (3440 × 1440, 5120 × 1440) are now sent at full size (0.8.3), and virtual monitors keep their names after you remove and add them.</li>
   <li>Mac virtual monitors use an unofficial macOS API (CGVirtualDisplay).</li>
 </ul>
 
@@ -239,10 +247,10 @@
 <h3>Screen order in the glasses (new in 0.8.2)</h3>
 <p>By default the glasses place screens left to right in the order of your PC's display arrangement. To change only the order in the glasses:</p>
 <ul>
-  <li>Windows: <b>Home</b> › <b>Screen order in the glasses (left → right)</b>. Move a screen with <b>◀</b> / <b>▶</b>. Click <b>Back to auto (PC arrangement)</b> to return to the PC order (shown as <b>✓ Auto (PC arrangement)</b> when active).</li>
-  <li>Mac: the same <b>Screen order in the glasses (left → right)</b> setting in the <b>Screens</b> section of the main window, with <b>Back to auto (Mac arrangement)</b>.</li>
+  <li>Windows: <b>Home</b> › <b>Display order in the glasses (left → right)</b>. Screens are listed as <b>Display 1</b>, <b>Display 2</b> … Move one with <b>◀</b> / <b>▶</b> (<b>Move left in the glasses</b> / <b>Move right in the glasses</b>). Since 0.8.3 the order is remembered per monitor, even when Windows renumbers the displays. Click <b>Back to auto (PC arrangement)</b> to return to the PC order (shown as <b>✓ Auto (PC arrangement)</b> when active).</li>
+  <li>Mac: <b>Screen order in the glasses (left → right)</b> in the <b>Screens</b> section of the main window, with <b>Back to auto (Mac arrangement)</b>. Since 0.8.3 the automatic order is also right when your displays use different scaling (for example a Retina MacBook next to an external monitor).</li>
   <li>Your Windows or macOS display arrangement is not changed; the mouse still moves between screens as arranged in the system display settings.</li>
-  <li>This needs glasses app 0.8.2. Older glasses apps keep the PC order.</li>
+  <li>This needs glasses app 0.8.2 or later. Older glasses apps keep the PC order.</li>
 </ul>
 
 <!-- ============================================================ -->
@@ -269,7 +277,7 @@
   <li>The glasses and the PC window show the <b>same 6-digit number</b>. If they match, click <b>Numbers match · Allow</b> on Windows (<b>Same · Allow</b> on Mac) and press <b>Numbers match</b> on the glasses, in any order.</li>
   <li>Input starts right away. Allowing also turns on the PC's Wi-Fi input setting.</li>
 </ol>
-<div class="card warn">If the numbers differ, or a pairing window appears on the PC when you did not start one, click <b>Don't match · Deny</b> (Mac: <b>Different · Deny</b>). Another device on the same Wi-Fi may be trying to get in. Repeated denials lock pairing for a while (5 seconds, then 30 seconds, then 5 minutes). If you are suddenly asked to pair again, be suspicious; a USB cable is the safest way to pair.</div>
+<div class="card warn">If the numbers differ, or a pairing window appears on the PC when you did not start one, click <b>Don't match · Deny</b> (Mac: <b>Different · Deny</b>). Another device on the same Wi-Fi may be trying to get in. After a denial, the next allow window is held back for 5 seconds; if you keep denying, for 30 seconds, then 5 minutes (the glasses show "Please try again shortly"). If you are suddenly asked to pair again, be suspicious; a USB cable is the safest way to pair.</div>
 
 <h3>While you use it</h3>
 <ul>
@@ -278,13 +286,15 @@
   <li>After you stop, cancel or deny, input does not restart by itself when the connection comes back. Press <b>Resume</b>, or <b>Restart</b> (after a denial: <b>Ask again</b>) under <b>⚙ Settings</b> › <b>⌨ Input</b>.</li>
   <li><b>Disconnect:</b> on the PC keyboard <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F12</kbd> (Mac <kbd>⌃</kbd><kbd>⌥</kbd><kbd>F12</kbd>, with <kbd>fn</kbd> on MacBook and Apple keyboards); on the glasses keyboard <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>; or the tray item <b>Disconnect glasses input (Ctrl+Alt+F12)</b>. If another program already uses Ctrl+Alt+F12, the indicator window and tray menu show the combination that works.</li>
   <li>If keys behave oddly, use <b>🔍 Test keys</b> under <b>⌨ Input</b>. Keys you press there are shown on screen and not sent to the PC.</li>
+  <li>The hints on the glasses use the names of the program you are connected to. With a Mac they say, for example, <b>Same · Allow</b>, <b>Different · Deny</b> and <b>Allow over Wi-Fi too</b> instead of the Windows names.</li>
+  <li>Windows (new in 0.8.3): <b>Clear saved keys</b> under <b>Advanced settings</b> › <b>Keyboard and mouse</b> now also disconnects glasses sessions that are open at that moment.</li>
 </ul>
 
 <h3>What it cannot do</h3>
 <ul>
   <li>Administrator prompts (UAC), <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Del</kbd>, the lock and sign-in screens, and secure keyboards on banking/payment sites. On Mac it also does not reach password fields (secure input).</li>
   <li>The glasses take some shortcuts first, such as the Win key and <kbd>Alt</kbd>+<kbd>Tab</kbd>, so they do not reach the PC.</li>
-  <li>On Mac, the Korean/English key is sent as Caps Lock.</li>
+  <li>On Mac, the Korean/English key is sent as Caps Lock. With a Japanese keyboard on a Mac that runs in Japanese, <b>英数</b> and <b>かな</b> (on PC keyboards <b>無変換</b> and <b>変換</b>) switch the input source instead.</li>
   <li>Windows: input does not reach programs running as administrator (windows titled "Administrator:", Task Manager). To allow that, click <b>Install helper</b> under <b>Input to admin windows too (optional)</b> (one administrator prompt). Remove it with <b>Remove</b>. If the program says the helper is an old version, click <b>Reinstall</b>.</li>
 </ul>
 
@@ -298,9 +308,9 @@
 
 <h3>Using a laptop with the lid closed</h3>
 <ul>
-  <li>With the lid closed you cannot click <b>Allow</b>. Before closing it, tick <b>Don't ask again for these glasses (when using the laptop closed)</b> in the allow window and click <b>Allow</b>. Those glasses then start without asking (Windows shows a tray notice; on Mac the menu bar icon changes).</li>
+  <li>With the lid closed you cannot click <b>Allow</b>. Before closing it, tick <b>Don't ask again for these glasses (when using the laptop closed)</b> in the allow window and click <b>Allow</b> (on Mac the same option reads <b>Don't ask again for these glasses (for use with the laptop lid closed · …)</b>). Those glasses then start without asking (Windows shows a tray notice; on Mac the menu bar icon changes).</li>
   <li>Set the laptop's power option for closing the lid to "Do nothing", or it will sleep. With virtual monitors, the glasses still show screens with the lid closed.</li>
-  <li>"Don't ask again" is undone when you disconnect from the PC side, turn input off on the PC, or use <b>Ask again for all</b> or <b>Clear saved keys</b>. While working with the lid closed, stop with the glasses keyboard (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) rather than disconnecting on the PC.</li>
+  <li>"Don't ask again" is undone when you disconnect from the PC side, turn input off on the PC, regenerate the connection token (section 4), or use <b>Ask again for all</b> or <b>Clear saved keys</b>. While working with the lid closed, stop with the glasses keyboard (<kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd>) rather than disconnecting on the PC.</li>
 </ul>
 <div class="card warn">Only do this with your own glasses. Whoever holds those glasses can then control the PC without approval at the PC. With Wi-Fi input allowed as well, they do not even need to touch the PC. If you lose the glasses, use <b>Clear saved keys</b> on the PC.</div>
 
@@ -366,7 +376,7 @@
   <li><b>Puck (on device)</b> has two places:
     <ul>
       <li><b>Downloads</b> — videos you downloaded to the puck in AuraDesk.</li>
-      <li><b>All videos on the puck (by folder)</b> — every video on the puck, grouped by folder. The first time, Android asks for access to videos (the "Videos" permission only, not "All files"). If you declined, use <b>Ask again</b> or <b>Open app settings</b>.</li>
+      <li><b>All videos on the puck (by folder)</b> — every video on the puck, grouped by folder. The first time, Android asks for access to videos (the "Videos" permission only, not "All files"). If you declined, use <b>Ask again</b> or <b>Open app settings</b>. If only some videos show, open Android Settings → Apps → AuraDesk → Permissions → <i>Photos and videos</i> and choose <b>Always allow all</b>.</li>
     </ul></li>
   <li><b>Open from another app.</b> Tap a video in the XR file manager, or share a video from any app, and choose AuraDesk. It plays in the AuraDesk player, even if AuraDesk is already open. The 3D/VR format is still detected from the file name.</li>
   <li><b>Open from URL.</b> The Video tab's <b>⚙ Settings</b> also has <b>Open from URL</b> for an http(s) video address.</li>
@@ -382,13 +392,14 @@
 <ul>
   <li>In a PC or NAS list, press <b>⬇ Download</b> on a file. Matching subtitle files and downloaded online subtitles come along. Several files download one after another, with progress, speed, time left and <b>Cancel</b>. Finished files show <b>✓ Downloaded</b>.</li>
   <li>An interrupted or canceled file resumes when you press <b>⬇ Download</b> again.</li>
+  <li>(New in 0.8.3) Half-finished files that you never resumed can pile up. When there are any, the Video tab's <b>⚙ Settings</b> shows an <b>Unfinished downloads</b> card with how many and how big they are, and a <b>🗑 Delete unfinished downloads</b> button. It does not delete while a download is running.</li>
   <li>Watch them under <b>Puck (on device)</b> › <b>Downloads</b> (free space is shown). To delete, press <b>🗑 Delete</b> and then <b>Really delete</b>.</li>
   <li>Downloads are stored in the app's own folder, so <b>uninstalling the app deletes them</b>. Downloading continues while you take the glasses off, as long as the app stays open.</li>
 </ul>
 
 <h3>Player bar and seek bar</h3>
 <ul>
-  <li>When a video starts, the control window hides and a thin player bar appears under the video. It hides after 5 seconds without use during playback. Tap the video to hide or show the bar.</li>
+  <li>When a video starts, the control window hides and a thin player bar appears under the video. It hides after 5 seconds without use during playback. Tap the video to hide or show the bar. If the control window is pinned (<b>📌</b>), it stays visible when a video opens; press <b>▭ Hide window</b> to see the player bar.</li>
   <li>Top row: current time, seek line, total time. Click anywhere on the line to jump there, or drag from anywhere. A time bubble shows above the pointer. If you pause while dragging, that frame is previewed. Releasing does not jump if your hand slips. Scrolling with the puck over the bar moves 5 seconds.</li>
   <li>Bottom row: the subtitle chip (<b>💬 Subtitles</b> or <b>Subtitles off</b>) and <b>Audio</b> · ⏮ ↺10 ⏯ 30↻ ⏭ · the format chip (it shows the current format, for example "2D") and <b>☰</b> (back to the control window and file list).</li>
   <li>The chips open a large panel above the bar. Press the same chip again or ✕ to close.</li>
@@ -397,20 +408,23 @@
 
 <h3>3D and VR formats</h3>
 <p>Formats: <b>Auto</b>, <b>2D</b>, <b>Side-by-side Half</b>, <b>Side-by-side Full</b>, <b>Top-bottom Half</b>, <b>Top-bottom Full</b>, <b>Spatial video</b> (MV-HEVC), <b>VR180</b>, <b>VR360</b>. Choose one in the format chip's panel (titled <b>Screen</b>) or with <b>Format: … ▾</b> in the control window. Your choice is saved per file.</p>
-<p>With <b>Auto</b>, AuraDesk decides in this order: your manual choice → the file's own metadata (MKV stereo mode, MP4 spherical/stereo tags, MV-HEVC) → the <b>file name</b> → the frame shape (about 32:9 is treated as Side-by-side Full, about 16:18 as Top-bottom Full) → 2D.</p>
-<p><b>File-name rules</b> (upper or lower case both work; a tag only counts as a separate word, separated by dots, spaces, dashes, underscores or brackets — so <code>360p</code> does not count):</p>
+<p>With <b>Auto</b>, AuraDesk decides in this order: your manual choice → the file's own metadata (MKV stereo mode, MP4 spherical/stereo tags, MV-HEVC) → the <b>file name</b> → the frame shape (only a very wide picture, about 32:9, is guessed as Side-by-side Full, and a nearly square-tall one, about 16:18, as Top-bottom Full) → 2D.</p>
+<p><b>File-name rules</b> (changed in 0.8.3 to avoid false hits). The file extension is ignored and upper or lower case both work, unless noted. A tag only counts as a separate word, separated by dots, spaces, dashes, underscores or brackets — so <code>360p</code> does not count:</p>
 <table>
   <tr><th>Tag in the file name</th><th>Plays as</th></tr>
-  <tr><td><code>HSBS</code>, <code>H-SBS</code>, <code>HALF-SBS</code>, or just <code>SBS</code></td><td>Side-by-side Half</td></tr>
-  <tr><td><code>FSBS</code>, <code>F-SBS</code>, <code>FULL-SBS</code></td><td>Side-by-side Full</td></tr>
-  <tr><td><code>HOU</code>, <code>H-OU</code>, <code>HTAB</code>, <code>HALF-OU</code></td><td>Top-bottom Half</td></tr>
-  <tr><td><code>FOU</code>, <code>F-OU</code>, <code>FULL-OU</code></td><td>Top-bottom Full</td></tr>
-  <tr><td><code>LR</code> (side-by-side) or <code>OU</code>, <code>TAB</code>, <code>TB</code> (top-bottom)</td><td>Half SBS / Half OU — only if the name also has <code>3D</code>, <code>180</code> or <code>360</code>. A word after the last dash (a release-group name, e.g. <code>x264-TB</code>) is ignored.</td></tr>
-  <tr><td><code>180</code> or <code>VR180</code></td><td>VR180: side-by-side by default; top-bottom if a top-bottom tag is present; 2D if <code>MONO</code> or <code>2D</code> is present</td></tr>
-  <tr><td><code>360</code> or <code>VR360</code></td><td>VR360: 2D by default; top-bottom with a top-bottom tag or with <code>3D</code>; side-by-side with a side-by-side tag</td></tr>
-  <tr><td><code>3D</code> alone</td><td>Not enough on its own (the layout is unknown) — add a layout tag</td></tr>
+  <tr><td><code>HSBS</code>, <code>H-SBS</code>, <code>HALF-SBS</code></td><td>Side-by-side Half (always counts)</td></tr>
+  <tr><td><code>FSBS</code>, <code>F-SBS</code>, <code>FULL-SBS</code></td><td>Side-by-side Full (always counts)</td></tr>
+  <tr><td><code>HOU</code>, <code>H-OU</code>, <code>HTAB</code>, <code>HALF-OU</code></td><td>Top-bottom Half (always counts)</td></tr>
+  <tr><td><code>F-OU</code>, <code>FULL-OU</code></td><td>Top-bottom Full (always counts)</td></tr>
+  <tr><td><code>SBS</code> alone</td><td>Side-by-side Half. Exception: if <code>SBS</code> is the very first word of the name (a TV broadcaster, as in <code>[SBS] Show.mp4</code>), it counts only if <code>3D</code> is also in the name.</td></tr>
+  <tr><td><code>FOU</code></td><td>Top-bottom Full — only when written in upper case, or together with <code>3D</code> or a VR mark (otherwise it could be the French word "fou")</td></tr>
+  <tr><td><code>LR</code> (side-by-side) or <code>OU</code>, <code>TAB</code>, <code>TB</code> (top-bottom)</td><td>Half SBS / Half OU — only together with <code>3D</code>, <code>180</code> or <code>360</code>, and never in the release-group tail after the last dash (e.g. <code>x264-TB</code>)</td></tr>
+  <tr><td><code>VR180</code>, <code>VR360</code>, <code>180°</code>, <code>360°</code></td><td>VR on their own</td></tr>
+  <tr><td>a bare <code>180</code> or <code>360</code></td><td>VR only with a companion in the name: <code>3D</code>, <code>VR</code>, or one of the layout tags above. Otherwise it is just a number (<code>Show 180</code>, <code>Paris 180 days</code>).</td></tr>
+  <tr><td><code>3D</code> alone</td><td>Gives nothing (the layout is unknown) — add a layout tag</td></tr>
 </table>
-<p>Examples: <code>Movie.2019.1080p.HSBS.mkv</code> → Side-by-side Half · <code>Concert.3D.LR.mp4</code> → Side-by-side Half · <code>Beach_VR180.mp4</code> → VR180 side-by-side · <code>Trip.360.3D.mp4</code> → VR360 top-bottom · <code>City_360.mp4</code> → VR360 2D. 3D videos start at least 4 m away to be easier on the eyes.</p>
+<p>VR defaults: <b>VR180</b> is side-by-side (top-bottom with <code>OU</code> or <code>TB</code>, 2D with <code>MONO</code> or <code>2D</code>). <b>VR360</b> is 2D (top-bottom with <code>TB</code> or <code>3D</code>, side-by-side with <code>SBS</code>).</p>
+<p>Examples: <code>Movie.2019.1080p.HSBS.mkv</code> → Side-by-side Half · <code>Concert.3D.LR.mp4</code> → Side-by-side Half · <code>Beach_VR180.mp4</code> → VR180 side-by-side · <code>Trip.360.3D.mp4</code> → VR360 top-bottom · <code>City_VR360.mp4</code> → VR360 2D · <code>City_360.mp4</code> → plain 2D (a bare <code>360</code> is not enough). 3D videos start at least 4 m away to be easier on the eyes.</p>
 
 <h3>Adjusting 3D and the picture</h3>
 <p>In the Video tab, <b>⚙ Settings</b> › has a <b>3D · Screen</b> card:</p>
@@ -427,9 +441,10 @@
 
 <h3>Subtitles</h3>
 <ul>
-  <li><code>.smi</code> and <code>.srt</code> files with the same name as the video load automatically. Text subtitles inside MKV files can be chosen in the subtitle panel.</li>
+  <li><code>.smi</code> and <code>.srt</code> files with the same name as the video load automatically. Text subtitles inside MKV files can be chosen in the subtitle panel. Image-based tracks (such as PGS) are not offered as text.</li>
+  <li>(New in 0.8.3) Subtitle files that are not UTF-8 are now detected, so the text is no longer garbled: Korean, Japanese (Shift_JIS and EUC-JP) and Western encodings.</li>
   <li>If there are no subtitles, AuraDesk searches <b>OpenSubtitles</b> and attaches a file only when it exactly matches the video (<b>Auto when no subtitles</b>, on by default). No key or account is needed.</li>
-  <li>The search language list defaults to <code>ko,en</code> (Korean first). For English only, change <b>Languages (e.g. ko,en)</b> to <code>en</code> under <b>⚙ Settings</b> › <b>Online subtitles (OpenSubtitles)</b> and press <b>Save</b>. Logging in with an OpenSubtitles account there raises the daily download limit.</li>
+  <li>The search language list (<b>Languages (e.g. ko,en)</b> under <b>⚙ Settings</b> › <b>Online subtitles (OpenSubtitles)</b>) starts from the app's language, until you change it yourself: <code>ko,en</code> in Korean, <code>ja,en</code> in Japanese, <code>fr,en</code> in French. In English it is your device language plus <code>en</code> when that language is supported (for example <code>de,en</code>), otherwise just <code>en</code>. The first language is searched first. Edit the list and press <b>Save</b> to change it. Logging in with an OpenSubtitles account there raises the daily download limit.</li>
   <li>In the subtitle panel: <b>Size</b> and <b>Sync</b> at the top (hold to repeat; tap the value to reset; + shows subtitles later, − earlier). Sync is saved per video, also after downloading to the puck. <b>🔍 Find online</b> lists results (✓ = exact match for this file); <b>Language: … ▸</b> searches in another language; <b>🗑 Downloaded subtitles</b> deletes saved online subtitles; <b>Off</b> hides subtitles.</li>
 </ul>
 
@@ -476,6 +491,8 @@
   <tr><td>PC program says to allow USB debugging / device "unauthorized"</td><td>The debugging prompt on the glasses was not accepted. Unplug, plug in again, and allow it.</td></tr>
   <tr><td>My PC does not appear in <b>Find PC (Wi-Fi)</b></td><td>Press <b>Pair over Wi-Fi</b> (Mac: <b>Wi-Fi pairing</b>) on the PC first. Same Wi-Fi network? On Windows, allow the program for Private networks in the firewall. Try <b>Enter PC IP manually</b> (the PC's address is shown next to <b>Allow Wi-Fi</b>).</td></tr>
   <tr><td>Windows shows an orange "Free tools need to be downloaded" banner</td><td>Click <b>Download</b>. ffmpeg is required to send screens. If the download fails, check the internet connection and try again.</td></tr>
+  <tr><td>Connected, but a screen stays black (new in 0.8.3)</td><td>The glasses now show the reason on the notice line, as "⚠ The PC cannot send screen N: …". <b>Mac:</b> "No Screen Recording permission" — allow AuraDesk in <i>System Settings → Privacy &amp; Security → Screen Recording</i> and restart the app. If it is already on after an update, remove AuraDesk from that list with <b>−</b>, add it again, and restart. <b>Windows:</b> "ffmpeg is missing in the PC app" — click <b>Download</b> in the orange banner on <b>Home</b>. "No working video encoder on the PC" or "The video encoder on the PC failed to start" — update your graphics driver and click <b>Check again</b> next to the encoder under <b>Advanced settings</b> › <b>Streaming and security</b>. Laptops with two GPUs: see <b>Set DXGI output manually…</b> in section 6.</td></tr>
+  <tr><td>The PC program warns "Could not open port …" (Mac) or "Could not open … (is another streamer running?)" (Windows)</td><td>Another copy of AuraDesk, or another program, is already using that port, so the glasses cannot connect (or the Video tab's shared folders do not work). Quit the other copy or program, then restart AuraDesk.</td></tr>
   <tr><td>Screens are too far, or I cannot see them</td><td><b>⌖ Face front</b>. If that is not enough, <b>⚙ Settings</b> › <b>🖥 Screen</b> › <b>Move all screens (space origin)</b> › <b>Forward/back</b>.</td></tr>
   <tr><td>The picture stutters</td><td>USB is more stable than Wi-Fi. On Wi-Fi, move closer to a 5 GHz/6 GHz router or lower <b>Wireless quality</b>.</td></tr>
   <tr><td>No PC sound on the glasses</td><td>Is <b>🔊 PC audio</b> on? Is the PC program up to date? On Mac, Screen Recording permission is required for audio too.</td></tr>
@@ -486,10 +503,13 @@
   <tr><td>Video plays sound but no picture</td><td>Press <b>⌖ Face front</b> to bring the video in front of you.</td></tr>
   <tr><td>Video picture but no sound</td><td>Toggle <b>Audio: FFmpeg (toggle off/on if there is no sound)</b> in the Video tab's <b>⚙ Settings</b>, then reopen the video.</td></tr>
   <tr><td>Neither the player bar nor the control window is visible</td><td>Tap the video once. If that does not help, close and reopen the app.</td></tr>
-  <tr><td>No online subtitles found</td><td>Change the language (<b>Language: … ▸</b>), or rename the file closer to the original title.</td></tr>
-  <tr><td>A 3D/VR video shows in the wrong format</td><td>Pick the format manually in the format chip's panel (saved per file), or rename the file with a tag from the table in section 9.</td></tr>
+  <tr><td>The control window does not hide when I tap a screen or open a video</td><td>It is pinned (<b>📌</b> is highlighted). Press <b>📌</b> to unpin, or use <b>—</b> / <b>▭ Hide window</b>.</td></tr>
+  <tr><td>The control window shrank to a small <b>▣ AuraDesk</b> button</td><td>You pressed <b>—</b>. Press the <b>▣ AuraDesk</b> button to bring the window back.</td></tr>
+  <tr><td>Only some videos show under <b>All videos on the puck (by folder)</b></td><td>Android Settings → Apps → AuraDesk → Permissions → <i>Photos and videos</i> → <b>Always allow all</b>.</td></tr>
+  <tr><td>No online subtitles found</td><td>Change the language (<b>Language: … ▸</b>) or the language list in <b>⚙ Settings</b> › <b>Online subtitles (OpenSubtitles)</b>, or rename the file closer to the original title. If a subtitle file shows garbled text, update to 0.8.3 (non-UTF-8 files are detected now).</td></tr>
+  <tr><td>A 3D/VR video shows in the wrong format</td><td>Pick the format manually in the format chip's panel (saved per file), or rename the file with a tag from the table in section 9. A bare <code>360</code> or <code>180</code>, or a broadcaster's <code>SBS</code> at the start of the name, is no longer taken as VR or 3D.</td></tr>
   <tr><td>NAS not found</td><td>Same Wi-Fi? SMB file sharing on in the NAS? You can always type the address.</td></tr>
-  <tr><td>Glasses keyboard does not reach the PC</td><td>Read the status line under <b>⚙ Settings</b> › <b>⌨ Input</b>. "Connect once with a USB cable (first time only)" → connect by USB or use <b>Pair keys wirelessly</b>. "Off on the PC" → turn input on in the PC program. "Wi-Fi input is off" → turn on the PC's Wi-Fi input option. On Mac, check the Accessibility permission (after an update, turn AuraDesk off and on there).</td></tr>
+  <tr><td>Glasses keyboard does not reach the PC</td><td>Read the status line under <b>⚙ Settings</b> › <b>⌨ Input</b>. "Connect once with a USB cable (first time only)" → connect by USB or use <b>Pair keys wirelessly</b>. "Off on the PC" → turn input on in the PC program. "Wi-Fi input is off" → turn on the PC's Wi-Fi input option (Windows: <b>Also allow over Wi-Fi</b>, Mac: <b>Allow over Wi-Fi too</b>; with a Mac the glasses name the Mac's own buttons). "Please try again shortly" → wait a few seconds; after a denial the PC holds the allow window back for a while. On Mac, check the Accessibility permission (after an update, turn AuraDesk off and on there).</td></tr>
   <tr><td>Puck mouse does nothing</td><td>It only works while PC input is active (<b>⌨ Controlling PC</b>).</td></tr>
   <tr><td>Input does not reach admin windows / "The helper is an old version"</td><td><b>Advanced settings</b> › <b>Keyboard and mouse</b> › <b>Install helper</b> or <b>Reinstall</b>.</td></tr>
   <tr><td>Real monitor did not come back after taking off the glasses (Windows)</td><td>See section 6, "Getting the real monitor back". Press <kbd>Win</kbd>+<kbd>P</kbd> on the PC keyboard if needed.</td></tr>
@@ -517,6 +537,8 @@
 <h2 id="notes">14. Good to know</h2>
 <ul>
   <li>AuraDesk is an independent project, not affiliated with or endorsed by XREAL or Google. The APK and PC programs are not store-reviewed or code-signed, so install warnings appear.</li>
+  <li>Windows notes (0.8.3): a damaged <code>settings.json</code> is kept as <code>settings.json.bad</code> and the backup copy is used instead of starting over. At 125 % and 150 % display scaling the window now scales as a whole. An <code>ffmpeg</code> older than version 6 found on the PATH is ignored; the download banner is offered instead.</li>
+  <li>Mac notes (0.8.3): the automatic screen order is right with mixed display scaling, and ultrawide virtual monitors are sent at full size (section 6). macOS permission prompts are now shown in the app's languages too.</li>
   <li>Some Mac features (keyboard/mouse input, puck mouse) have had less real-device testing than on Windows. Please report what works and what does not.</li>
   <li>USB use needs USB debugging on the puck. Some banking apps may detect this.</li>
   <li>Depending on the PC or laptop, the puck may not charge fully while connected by USB.</li>
