@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.8.3 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 0.8.5 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -82,7 +82,7 @@
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
   <li>Run: <code>adb install AuraDesk-Glasses-0.8.3.apk</code> for a first install. To update over 0.8.0–0.8.2, run <code>adb install -r AuraDesk-Glasses-0.8.3.apk</code>.</li>
 </ol>
-<div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.3 cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
+<div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
 <h3>2.2 Windows program</h3>
 <ol>
@@ -187,7 +187,7 @@
 
 <h3>PC audio on the glasses</h3>
 <ul>
-  <li>Turn on <b>🔊 PC audio</b>. The PC speakers mute automatically and the sound plays on the glasses. When you turn it off or the connection drops, sound returns to the PC speakers.</li>
+  <li><b>🔊 PC audio</b> is on by default (since 0.8.5): the PC speakers mute automatically and the sound plays on the glasses. Turn it off to keep the sound on the PC speakers — the app remembers your choice. When the connection drops, sound returns to the PC speakers.</li>
   <li>To keep the PC speakers on, untick <b>Mute PC speakers while sending sound to the glasses (restored afterwards)</b> (Windows: <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Sound</b>) or <b>Mute Mac speakers while sending audio to the glasses (restored afterwards)</b> (Mac: <b>Advanced settings</b> › <b>Quality · Token</b>).</li>
   <li>If audio crackles often, the glasses add a little buffer by themselves, so sound may lag slightly more for a while.</li>
 </ul>
