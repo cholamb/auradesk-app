@@ -27,7 +27,7 @@
 <p class="dim">Last updated: December 8, 2026 · for version 0.8.3</p>
 
 <div class="card">
-  <p>AuraDesk shows up to three screens of your Windows PC or Mac on XREAL Aura glasses, over a USB cable or your home Wi-Fi, and plays videos from your PC, NAS or the puck in 2D, 3D and VR180/360.
+  <p>AuraDesk shows up to three screens of your Windows PC or Mac on XREAL Aura glasses, over a USB cable or your home Wi-Fi, and plays videos from your PC, NAS or the puck in 2D, 3D and VR180/360. Since 0.9.0 it can also open curved web windows right on the puck, with no PC needed.
   It has two parts: the <b>glasses app</b> (on the puck) and the <b>PC program</b> (Windows or Mac). Install the glasses app and one PC program.</p>
   <p class="dim" style="margin-bottom:0">Language (new in 0.8.3: Japanese and French): the glasses app and the Mac program follow the system language — Korean, Japanese, French, or English for any other language. On the Mac the first supported language in the system's preferred language list is used. On Windows the program follows the Windows display language by default; you can change it in <b>Advanced settings</b> › <b>Streaming and security</b> › <b>Language</b> (<b>Auto (Windows language)</b>, 한국어, English, 日本語 or Français) and then restart AuraDesk. Labels in this manual are the English ones.</p>
 </div>
@@ -44,6 +44,7 @@
   <li><a href="#input">Keyboard &amp; mouse from the glasses</a></li>
   <li><a href="#pad">Gamepad (experimental, Windows)</a></li>
   <li><a href="#video">Video player</a></li>
+  <li><a href="#web">Web windows (new in 0.9.0)</a></li>
   <li><a href="#quality">Wireless quality</a></li>
   <li><a href="#keys">Keyboard shortcuts</a></li>
   <li><a href="#trouble">Troubleshooting / FAQ</a></li>
@@ -65,8 +66,8 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.8.3.apk</code> — the glasses app</li>
-  <li><code>AuraDesk-Windows-0.8.3.zip</code> — the Windows program</li>
+  <li><code>AuraDesk-Glasses-0.9.0.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Windows-0.8.5.zip</code> — the Windows program</li>
   <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
 
@@ -80,7 +81,7 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.8.3.apk</code> for a first install. To update over 0.8.0–0.8.2, run <code>adb install -r AuraDesk-Glasses-0.8.3.apk</code>.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.9.0.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.0.apk</code>.</li>
 </ol>
 <div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
@@ -456,7 +457,41 @@
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="quality">10. Wireless quality</h2>
+<h2 id="web">10. Web windows (new in 0.9.0)</h2>
+<p>The <b>🌐 Web</b> tab opens web pages in curved windows right on the puck — no PC program needed. Web windows open only in Full space.</p>
+<h3>Open and arrange</h3>
+<ul>
+  <li>Press <b>＋</b> to open a web window. Each window is its own curved panel, so you can open several side by side.</li>
+  <li>Drag the bar under a window (like other apps) or the strip on top of it to move it; drag the bottom-right corner to resize.</li>
+  <li><b>⊞ Arrange windows</b> lines the windows up in front of you. The window spacing setting is used for arranging and for new windows.</li>
+  <li>Windows you have not used for a while go to sleep to save battery; tap a sleeping window to wake it.</li>
+</ul>
+<h3>Control box</h3>
+<ul>
+  <li>The control box under the windows holds your <b>Bookmarks</b>, <b>Sets</b> and the list of open windows.</li>
+  <li>Press ☆ in a window to add a bookmark. <b>＋ Save this layout as a new set</b> saves the windows you have open now, so you can reopen the whole layout in one go.</li>
+</ul>
+<h3>Window menu and option bar</h3>
+<ul>
+  <li>The ⋮ menu of each window sets aspect ratio, bend, distance, theme and <b>Desktop site</b> (remembered per site). The theme is <b>Dark</b> by default; switch to light in settings.</li>
+  <li>The small bar above a window opens when the pointer comes near: 📌 <b>Pin position</b>, 🔗 <b>Move together (🔗)</b>, — minimize, ✕ close. A pinned window moves only with <b>⌖ Face front</b>.</li>
+  <li>Address bar suggestions, a download list, tabs inside a window, two-finger side swipe for back/forward, and fullscreen video.</li>
+</ul>
+<h3>What works</h3>
+<ul>
+  <li><b>Chrome Remote Desktop works</b>: open remotedesktop.google.com in a web window to reach your PC without the AuraDesk PC program.</li>
+  <li>Google sign-in, YouTube, and streaming services such as TVING, Disney+ and Coupang Play play inside the window.</li>
+  <li><b>Netflix does not play inside web windows.</b> Android's system WebView only gets the lower Widevine level, and Netflix refuses it. Use ⋮ <b>Open in Chrome</b> — Chrome on the puck plays it.</li>
+</ul>
+<h3>Limits</h3>
+<ul>
+  <li>Web windows use Android's system WebView, so sign-ins and history are separate from the Chrome app.</li>
+  <li>Web notifications, camera, microphone and location are not available yet.</li>
+  <li>Downloaded files are saved in the puck's Download folder.</li>
+</ul>
+
+<!-- ============================================================ -->
+<h2 id="quality">11. Wireless quality</h2>
 <p>If Wi-Fi is slow or stutters, lower the quality on the glasses: <b>⚙ Settings</b> › <b>📶 Connection</b> › <b>Wireless quality (cable always follows the PC setting)</b>.</p>
 <ul>
   <li><b>Auto</b> (default): picks a starting quality from the glasses' Wi-Fi speed and the number of screens, and steps down one level if the connection keeps falling behind (the glasses tell you when it does).</li>
@@ -467,7 +502,7 @@
 </ul>
 
 <!-- ============================================================ -->
-<h2 id="keys">11. Keyboard shortcuts</h2>
+<h2 id="keys">12. Keyboard shortcuts</h2>
 <table>
   <tr><th>Where</th><th>Keys</th><th>Action</th></tr>
   <tr><td>Windows PC (work in any program)</td><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>Screens farther / closer</td></tr>
@@ -484,7 +519,7 @@
 <p class="dim">On Windows, the shortcuts are ignored for distance and reset while <b>🔒 Lock layout</b> is on. While AuraDesk runs, other programs cannot use the same combinations; if another program registered one first, AuraDesk cannot use it — check the <b>Hotkeys</b> line under <b>Advanced settings</b> › <b>Status</b>.</p>
 
 <!-- ============================================================ -->
-<h2 id="trouble">12. Troubleshooting / FAQ</h2>
+<h2 id="trouble">13. Troubleshooting / FAQ</h2>
 <table>
   <tr><th>Problem</th><th>Check</th></tr>
   <tr><td>Nothing happens when I plug in USB</td><td>Is it a data cable (most common cause)? Use a port directly on the PC. Is USB debugging on? Did the glasses show a debugging prompt? On Windows, is adb downloaded (see 2.2)?</td></tr>
@@ -518,7 +553,7 @@
 </table>
 
 <!-- ============================================================ -->
-<h2 id="uninstall">13. Uninstall</h2>
+<h2 id="uninstall">14. Uninstall</h2>
 <h3>Glasses</h3>
 <p>Uninstall AuraDesk like any app. This also deletes its settings, pairings, NAS login and the videos in <b>Downloads</b>.</p>
 <h3>Windows — do these before deleting the AuraDesk folder</h3>
@@ -534,7 +569,7 @@
 <p>Quit AuraDesk and delete <code>AuraDesk.app</code>. Virtual monitors disappear when the app quits. You can remove AuraDesk from the Screen Recording and Accessibility lists in System Settings.</p>
 
 <!-- ============================================================ -->
-<h2 id="notes">14. Good to know</h2>
+<h2 id="notes">15. Good to know</h2>
 <ul>
   <li>AuraDesk is an independent project, not affiliated with or endorsed by XREAL or Google. The APK and PC programs are not store-reviewed or code-signed, so install warnings appear.</li>
   <li>Windows notes (0.8.3): a damaged <code>settings.json</code> is kept as <code>settings.json.bad</code> and the backup copy is used instead of starting over. At 125 % and 150 % display scaling the window now scales as a whole. An <code>ffmpeg</code> older than version 6 found on the PATH is ignored; the download banner is offered instead.</li>
