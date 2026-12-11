@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.9.3 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 0.9.4 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -66,7 +66,7 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.9.3.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Glasses-0.9.4.apk</code> — the glasses app</li>
   <li><code>AuraDesk-Windows-0.8.5.zip</code> — the Windows program</li>
   <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
@@ -81,7 +81,7 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.9.3.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.3.apk</code>.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.9.4.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.4.apk</code>.</li>
 </ol>
 <div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
@@ -462,7 +462,7 @@
 <h3>Open and arrange</h3>
 <ul>
   <li>Press <b>＋</b> to open a web window. Each window is its own curved panel, so you can open several side by side.</li>
-  <li>Drag the bar under a window (like other apps) or the strip on top of it to move it; drag the bottom-right corner to resize.</li>
+  <li>Drag the bar under a window (like other apps) or the strip on top of it to move it; resize from the corners like a PC screen (the small bottom-right handle also works). A window you move up or down keeps its tilt toward you; ⊞ Arrange stands windows upright.</li>
   <li><b>⊞ Arrange windows</b> lines the windows up around the direction you are looking now and puts the control box in the middle below them. The window spacing setting is used for arranging and for new windows.</li>
   <li><b>⌖ Face front</b> turns the whole group of windows so its middle is straight in front of you. When you start the app again after closing it, this happens once by itself as soon as head tracking is ready.</li>
   <li>If you minimize the control window (<b>—</b>) or move it by hand, it stays where you put it when windows open or close. Press <b>☰</b> or <b>⌖</b> to bring it back below the control box.</li>
