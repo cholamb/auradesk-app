@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.9.6 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 0.9.7 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -66,7 +66,7 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.9.6.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Glasses-0.9.7.apk</code> — the glasses app</li>
   <li><code>AuraDesk-Windows-0.8.7.zip</code> — the Windows program</li>
   <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
@@ -81,7 +81,7 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.9.6.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.6.apk</code>.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.9.7.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.7.apk</code>.</li>
 </ol>
 <div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
@@ -439,6 +439,7 @@
 <ul>
   <li>Open the format chip's <b>Screen</b> panel. <b>VR distance</b> sets the distance to the front of the sphere from 3 to 16 m (− closer, + farther; tap the value for 10 m). Closer looks bigger and the edges bend a little more.</li>
   <li><b>VR direction</b> turns the video in 15° steps (tap the value to reset). <b>Face front</b> brings it in front of you; <b>Turn around</b> rotates it 180° if front and back are swapped.</li>
+  <li><b>VR up/down</b> (0.9.7+) tilts the video in 5° steps from −60° to +100° (tap the value to level it). <b>Watching lying down:</b> look where you want the video and hold the glasses' <b>X</b> button for 1 second; the video, playback bar, subtitles and control window move there. <b>Face front</b> does the same 2 seconds after you press it. If you are looking up less than 20°, the video stays level. The angle carries over to the next video and resets when the app restarts.</li>
 </ul>
 
 <h3>Subtitles</h3>
