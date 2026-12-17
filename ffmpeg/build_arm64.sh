@@ -7,13 +7,14 @@ TC=$NDK/toolchains/llvm/prebuilt/windows-x86_64/bin
 API=30
 SRC=/c/xreal_aura/ffbuild/ffmpeg
 OUT=/c/xreal_aura/ffbuild/android-libs
-DECODERS="aac ac3 eac3 dca truehd mlp flac alac vorbis opus mp3 mp3float"
+# 소리(0.8.0~) + 화면(0.9.8~, 퍽 하드웨어가 못 푸는 것 — MPEG-1/2·10비트 H.264·VC-1/WMV3·DivX3·MPEG-4·H.263·MJPEG)
+DECODERS="aac ac3 eac3 dca truehd mlp flac alac vorbis opus mp3 mp3float mpeg1video mpeg2video h264 vc1 wmv3 msmpeg4v2 msmpeg4v3 mpeg4 h263 mjpeg"
 OPTS="--target-os=android --enable-cross-compile --arch=aarch64 --cpu=armv8-a
  --cc=$TC/clang.exe --cxx=$TC/clang++.exe --ld=$TC/clang.exe
  --nm=$TC/llvm-nm.exe --ar=$TC/llvm-ar.exe --ranlib=$TC/llvm-ranlib.exe --strip=$TC/llvm-strip.exe
  --extra-cflags=--target=aarch64-linux-android$API --extra-ldflags=--target=aarch64-linux-android$API
  --enable-static --disable-shared --disable-doc --disable-programs --disable-everything
- --disable-avdevice --disable-avformat --disable-swscale --disable-postproc --disable-avfilter
+ --disable-avdevice --disable-avformat --enable-swscale --disable-postproc --disable-avfilter
  --disable-symver --enable-swresample --disable-v4l2-m2m --disable-vulkan --disable-debug
  --libdir=$OUT/arm64-v8a --prefix=$OUT/prefix"
 for d in $DECODERS; do OPTS="$OPTS --enable-decoder=$d"; done
