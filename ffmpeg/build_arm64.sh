@@ -8,7 +8,7 @@ API=30
 SRC=/c/xreal_aura/ffbuild/ffmpeg
 OUT=/c/xreal_aura/ffbuild/android-libs
 # 소리(0.8.0~) + 화면(0.9.8~, 퍽 하드웨어가 못 푸는 것 — MPEG-1/2·10비트 H.264·VC-1/WMV3·DivX3·MPEG-4·H.263·MJPEG)
-DECODERS="aac ac3 eac3 dca truehd mlp flac alac vorbis opus mp3 mp3float mpeg1video mpeg2video h264 vc1 wmv3 msmpeg4v2 msmpeg4v3 mpeg4 h263 mjpeg"
+DECODERS="aac ac3 eac3 dca truehd mlp flac alac vorbis opus mp3 mp3float mpeg1video mpeg2video h264 vc1 wmv3 msmpeg4v2 msmpeg4v3 mpeg4 h263 mjpeg wmv1 wmv2 wmav1 wmav2 wmapro wmalossless"
 OPTS="--target-os=android --enable-cross-compile --arch=aarch64 --cpu=armv8-a
  --cc=$TC/clang.exe --cxx=$TC/clang++.exe --ld=$TC/clang.exe
  --nm=$TC/llvm-nm.exe --ar=$TC/llvm-ar.exe --ranlib=$TC/llvm-ranlib.exe --strip=$TC/llvm-strip.exe

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.9.8 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 0.9.9 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -66,7 +66,7 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.9.8.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Glasses-0.9.9.apk</code> — the glasses app</li>
   <li><code>AuraDesk-Windows-0.8.7.zip</code> — the Windows program</li>
   <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
@@ -81,7 +81,7 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.9.8.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.8.apk</code>.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-0.9.9.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.9.apk</code>.</li>
 </ol>
 <div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
@@ -406,7 +406,7 @@
   <li>Bottom row: the subtitle chip (<b>💬 Subtitles</b> or <b>Subtitles off</b>) and <b>Audio</b> · ⏮ ↺10 ⏯ 30↻ ⏭ · the format chip (it shows the current format, for example "2D") and <b>☰</b> (back to the control window and file list).</li>
   <li>The chips open a large panel above the bar. Press the same chip again or ✕ to close.</li>
   <li>Playback resumes where you left off, and the next file in the folder plays automatically. In the control window you also get <b>☰ List</b>, <b>▭ Hide window</b>, −10 / +10, <b>To 2D</b>, <b>Subtitles</b> and <b>Distance</b>.</li>
-  <li>(0.9.8+) Videos the puck's hardware can't decode — MPEG-2 (TV recordings in .ts), MPEG-1, 10-bit H.264, VC-1, DivX 3, MJPEG — play in software (FFmpeg). They use more battery, and focus shift, eye swap and single-eye view don't apply to them. Everything else still uses the hardware. <code>.wmv</code> files don't open yet. If a video still can't be decoded, the control window names the codec.</li>
+  <li>(0.9.8+) Videos the puck's hardware can't decode — MPEG-2 (TV recordings in .ts), MPEG-1, 10-bit H.264, VC-1, DivX 3, MJPEG — play in software (FFmpeg). They use more battery, and focus shift, eye swap and single-eye view don't apply to them. Everything else still uses the hardware. (0.9.9+) <code>.wmv</code> and <code>.asf</code> files play too (Windows Media Video 7/8/9, VC-1, WMA); copy-protected (DRM) files don't. If a video still can't be decoded, the control window names the codec.</li>
 </ul>
 
 <h3>3D and VR formats</h3>
