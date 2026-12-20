@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AuraDesk — User manual</title>
-<meta name="description" content="How to install, connect and use AuraDesk 0.9.10 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
+<meta name="description" content="How to install, connect and use AuraDesk 1.0.0 on XREAL Aura (Android XR): PC/Mac screens over USB or Wi-Fi, virtual monitors, keyboard and mouse, and the 2D/3D/VR video player.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
@@ -44,7 +44,7 @@
   <li><a href="#input">Keyboard &amp; mouse from the glasses</a></li>
   <li><a href="#pad">Gamepad (experimental, Windows)</a></li>
   <li><a href="#video">Video player</a></li>
-  <li><a href="#web">Web windows (new in 0.9.0)</a></li>
+  <li><a href="#web">Desk: web windows and documents</a></li>
   <li><a href="#quality">Wireless quality</a></li>
   <li><a href="#keys">Keyboard shortcuts</a></li>
   <li><a href="#trouble">Troubleshooting / FAQ</a></li>
@@ -66,7 +66,7 @@
 <h2 id="install">2. Install</h2>
 <p>Download everything from <a href="https://cholamb.github.io/auradesk-app/">cholamb.github.io/auradesk-app</a> (files are hosted on <a href="https://github.com/cholamb/auradesk-app/releases">GitHub Releases</a>):</p>
 <ul>
-  <li><code>AuraDesk-Glasses-0.9.10.apk</code> — the glasses app</li>
+  <li><code>AuraDesk-Glasses-1.0.0.apk</code> — the glasses app</li>
   <li><code>AuraDesk-Windows-0.8.8.zip</code> — the Windows program</li>
   <li><code>AuraDesk-macOS-0.8.3.zip</code> — the Mac program</li>
 </ul>
@@ -81,7 +81,7 @@
       <li>Mac: adb is inside the app at <code>/Applications/AuraDesk.app/Contents/Resources/adb</code>, or install it with <code>brew install android-platform-tools</code>.</li>
     </ul></li>
   <li>Connect the puck's charging port to the computer with a data cable. On the glasses, allow USB debugging for this computer.</li>
-  <li>Run: <code>adb install AuraDesk-Glasses-0.9.10.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-0.9.10.apk</code>.</li>
+  <li>Run: <code>adb install AuraDesk-Glasses-1.0.0.apk</code> for a first install. To update over 0.8.x, run <code>adb install -r AuraDesk-Glasses-1.0.0.apk</code>.</li>
 </ol>
 <div class="card warn"><b>Had an older 0.7.x APK from the Korean community?</b> Uninstall it first. It has a different signature, so 0.8.x cannot install over it. Uninstalling removes its settings, pairings, NAS login and videos saved on the puck. Versions 0.8.0 and later install over each other and keep your settings.</div>
 
@@ -461,9 +461,25 @@
   <li>DRM-protected video (Netflix and similar) does not play.</li>
 </ul>
 
+<h3>New in 1.0.0</h3>
+<ul>
+  <li><b>Several NAS</b> are kept in a list, and <b>DLNA</b> media servers on the same Wi-Fi appear under NAS without setup (subtitles too).</li>
+  <li><b>⏹ Close playback</b> at the right end of the time line; <b>double-tap</b> the left / right third of the video = 10 s back / forward.</li>
+  <li>The theater seats are closer (front about 61° wide, middle 49°, back 38°).</li>
+</ul>
+
 <!-- ============================================================ -->
-<h2 id="web">10. Web windows (new in 0.9.0)</h2>
-<p>The <b>🌐 Web</b> tab opens web pages in curved windows right on the puck — no PC program needed. Web windows open only in Full space.</p>
+<h2 id="web">10. Desk: web windows and documents</h2>
+<p>The <b>🗂 Desk</b> tab (called Web before 1.0) opens web pages and documents in curved windows right on the puck — no PC program needed. Desk windows open only in Full space.</p>
+<h3>Desk: Start, documents, PDF and HWP (new in 1.0.0)</h3>
+<ul>
+  <li>The tab is now called <b>🗂 Desk</b> (the PC tab is <b>PC link</b>). <b>▦ Start</b> at the left end of the control box (or Ctrl+Esc / Win key) opens Browser, new <b>Document / Sheet / Slide</b>, <b>Open file</b>, Remote Desktop, PC link, Videos and recent documents.</li>
+  <li><b>Office documents</b> (docx · xlsx · pptx, also doc · xls · ppt · odt · ods · odp · csv) open and save offline on the puck, up to 3 at once. The ribbon follows Microsoft Office order and common Office shortcuts work. Print = export to PDF. New documents are saved in Documents/AuraDesk.</li>
+  <li><b>PDF</b> (view, highlight, draw, text, forms, save) and <b>HWP / HWPX</b> (view, edit, save) open in Desk windows too. Opening a document from a file manager or the download list opens it on the Desk.</li>
+  <li><b>Resolution per window</b>: 🖥 on the window bar or ⋮ › Resolution — Auto, 720p, 900p, 1080p, 1440p, 4:3, Portrait 1080p or custom.</li>
+  <li><b>Windows-style keys</b>: Win / Ctrl+Esc = Start, Alt+Tab = switch windows, Alt+F4 = close, Win+← / → = left / right half, Win+↑ = enlarge, Win+D = show desktop, Win+E = open file.</li>
+  <li><b>YouTube Shorts</b>: two-finger swipe up / down on the puck goes to the next / previous short.</li>
+</ul>
 <h3>Open and arrange</h3>
 <ul>
   <li>Press <b>＋</b> to open a web window. Each window is its own curved panel, so you can open several side by side.</li>
