@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AuraDesk — Office engine notice</title><link rel="stylesheet" href="../style.css"></head><body><main style="max-width:860px;margin:2em auto;padding:0 1em;line-height:1.6">
+<h1>Office engine used by the AuraDesk Desk</h1>
+<p>The Desk's Document / Sheet / Slide windows (AuraDesk glasses app 0.10.0-test1 and later) use the
+<b>Collabora Online Android library</b> (tag <code>coda-26.04.6.4-1</code>) with the <b>LibreOffice-based core</b>.
+License: Mozilla Public License 2.0 (parts of the core are dual MPL-2.0 / LGPLv3+). The engine source files are used <b>unmodified</b>;
+it is built without Collabora branding (<code>--with-app-branding</code> pointing to an empty placeholder, languages en-US ko ja fr) and
+AuraDesk ships its own <code>dist/branding.js</code> / <code>branding.css</code> as separate files.</p>
+<ul>
+<li>Source: <a href="https://github.com/CollaboraOnline/online.mirror/tree/coda-26.04.6.4-1">CollaboraOnline/online.mirror @ coda-26.04.6.4-1</a> and its <code>engine</code> (LibreOffice core) submodule/bundled tarballs.</li>
+<li>Build options: <code>--with-distro=CPAndroidAarch64 --with-lang="en-US ko ja fr" --with-vendor=AuraDesk</code>, online: <code>--enable-androidapp --with-app-name=AuraDesk --with-vendor=AuraDesk --with-app-branding=&lt;empty&gt;</code>. Ask on GitHub Issues if you need the exact build script.</li>
+<li>Third-party components bundled in the engine and their licenses: <a href="license.html">license.html</a> · <a href="notice.txt">notice.txt</a></li>
+</ul>
+<p>"Collabora" and "LibreOffice" are trademarks of their respective owners. AuraDesk is not affiliated with or endorsed by them.</p>
+<hr><h2>한국어</h2>
+<p>AuraDesk 데스크의 다큐먼트·시트·슬라이드 창은 Collabora Online 안드로이드 라이브러리와 LibreOffice 기반 코어(MPL-2.0)를 <b>고치지 않고</b>
+Collabora 상표 없이 빌드해 씁니다. 출처와 빌드 옵션은 위와 같고, 엔진에 들어 있는 제3자 구성요소의 라이선스는 license.html 에 있습니다.
+AuraDesk 는 이들과 제휴 관계가 아닙니다.</p>
+</main></body></html>
